@@ -135,3 +135,59 @@ def test_all_pis_smoke():
     out = C.all_pis(y, v)
     for m in ("standard", "hksj", "conformal"):
         assert out[m]["lo"] < out[m]["hi"]
+
+
+# ---------------------------------------------------------------------------
+# Input validation on the public entry points. These guards must never change a
+# VALID output (checked in test_validation_does_not_change_valid_output) and must
+# reject malformed input loudly instead of silently emitting nan/inf.
+# ---------------------------------------------------------------------------
+
+def test_validation_does_not_change_valid_output():
+    """The validator must be a pure guard: for input the old code accepted, the
+    pooled fit is byte-for-byte identical to a manual DL computation."""
+    yi = [0.10, 0.22, 0.35, 0.05, 0.28]
+    vi = [0.01, 0.02, 0.015, 0.03, 0.012]
+    f = C.dl_pool(yi, vi)
+    mu, se, tau2, Q = _manual_dl(yi, vi)
+    assert f["mu"] == mu and f["se_mu"] == se and f["tau2"] == tau2 and f["Q"] == Q
+
+
+def test_dl_pool_rejects_nonpositive_variance():
+    with pytest.raises(ValueError, match="strictly positive"):
+        C.dl_pool([0.1, 0.2, 0.3], [0.01, 0.0, 0.02])
+    with pytest.raises(ValueError, match="strictly positive"):
+        C.dl_pool([0.1, 0.2, 0.3], [0.01, -0.5, 0.02])
+
+
+def test_dl_pool_rejects_length_mismatch():
+    with pytest.raises(ValueError, match="same length"):
+        C.dl_pool([0.1, 0.2, 0.3], [0.01, 0.02])
+
+
+def test_dl_pool_rejects_nonfinite():
+    with pytest.raises(ValueError, match="non-finite"):
+        C.dl_pool([0.1, np.nan, 0.3], [0.01, 0.02, 0.03])
+    with pytest.raises(ValueError, match="non-finite"):
+        C.dl_pool([0.1, 0.2, 0.3], [0.01, np.inf, 0.03])
+
+
+def test_dl_pool_rejects_non_1d():
+    with pytest.raises(ValueError, match="1-D"):
+        C.dl_pool([[0.1, 0.2], [0.3, 0.4]], [[0.01, 0.02], [0.03, 0.04]])
+
+
+def test_all_pis_rejects_bad_alpha():
+    yi = [0.1, 0.2, 0.3, 0.15, 0.25]
+    vi = [0.02] * 5
+    for bad in (0.0, 1.0, -0.1, 1.5):
+        with pytest.raises(ValueError, match="alpha"):
+            C.all_pis(yi, vi, alpha=bad)
+
+
+def test_all_pis_rejects_bad_se_new():
+    yi = [0.1, 0.2, 0.3, 0.15, 0.25]
+    vi = [0.02] * 5
+    for bad in (0.0, -1.0):
+        with pytest.raises(ValueError, match="se_new"):
+            C.all_pis(yi, vi, se_new=bad)

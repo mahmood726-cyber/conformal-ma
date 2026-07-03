@@ -25,6 +25,7 @@ import numpy as np
 from scipy import stats as sp
 
 import conformal_core as C
+from conformal_core import _validate_yi_vi, _validate_alpha
 
 
 # ---------------------------------------------------------------------------
@@ -72,7 +73,7 @@ def _re_fit(yi, vi, tau2):
 
 
 def dl(yi, vi, alpha=0.05):
-    yi = np.asarray(yi, float); vi = np.asarray(vi, float)
+    yi, vi = _validate_yi_vi(yi, vi, name="dl"); alpha = _validate_alpha(alpha)
     tau2 = _dl_tau2(yi, vi)
     mu, se, _, _ = _re_fit(yi, vi, tau2)
     z = sp.norm.ppf(1 - alpha / 2)
@@ -81,7 +82,7 @@ def dl(yi, vi, alpha=0.05):
 
 
 def reml(yi, vi, alpha=0.05):
-    yi = np.asarray(yi, float); vi = np.asarray(vi, float)
+    yi, vi = _validate_yi_vi(yi, vi, name="reml"); alpha = _validate_alpha(alpha)
     tau2 = _reml_tau2(yi, vi)
     mu, se, _, _ = _re_fit(yi, vi, tau2)
     z = sp.norm.ppf(1 - alpha / 2)
@@ -95,7 +96,7 @@ def hksj(yi, vi, alpha=0.05, floor=False):
     rma(method="REML", test="knha") exactly (validated). floor=True applies the
     ad-hoc q>=1 robustness (a Sidik-Jonkman-style variant, not canonical HK);
     kept off for the recognized baseline."""
-    yi = np.asarray(yi, float); vi = np.asarray(vi, float)
+    yi, vi = _validate_yi_vi(yi, vi, name="hksj"); alpha = _validate_alpha(alpha)
     k = len(yi)
     tau2 = _reml_tau2(yi, vi)
     mu, se, w, sw = _re_fit(yi, vi, tau2)
@@ -113,7 +114,7 @@ def pet_peese(yi, vi, alpha=0.05):
     PET: WLS of y on se (weights 1/vi); intercept = bias-adjusted effect.
     If PET intercept is significant, switch to PEESE: WLS of y on vi; intercept.
     The conditional PET->PEESE procedure matters (advanced-stats.md)."""
-    yi = np.asarray(yi, float); vi = np.asarray(vi, float)
+    yi, vi = _validate_yi_vi(yi, vi, name="pet_peese"); alpha = _validate_alpha(alpha)
     k = len(yi)
     se = np.sqrt(vi)
     w = 1.0 / vi
@@ -172,7 +173,8 @@ def robust_redescend(yi, vi, alpha=0.05, n_boot=600, rng=None):
     """Redescending-robust pooled mean (Tukey bisquare) with a percentile
     bootstrap CI. Designed to resist a minority of outlier/aberrant studies that
     drag DL/REML. rng must be a numpy Generator for reproducibility."""
-    yi = np.asarray(yi, float); vi = np.asarray(vi, float)
+    yi, vi = _validate_yi_vi(yi, vi, name="robust_redescend")
+    alpha = _validate_alpha(alpha)
     k = len(yi)
     if rng is None:
         rng = np.random.default_rng(0)
@@ -196,7 +198,7 @@ def robust_redescend(yi, vi, alpha=0.05, n_boot=600, rng=None):
 def egger_test(yi, vi):
     """Egger regression (radial form): regress y/se on 1/se; intercept t-test.
     Returns (intercept_t, p_two_sided)."""
-    yi = np.asarray(yi, float); vi = np.asarray(vi, float)
+    yi, vi = _validate_yi_vi(yi, vi, name="egger_test")
     k = len(yi)
     se = np.sqrt(vi)
     zz = yi / se
@@ -266,7 +268,8 @@ def adaptive_shrink(yi, vi, alpha=0.05, n_boot=400, rng=None):
     clean (no over-correction, unlike fixed PET-PEESE) and approach the
     bias-corrected estimate under strong small-study effects (like Henmi-Copas /
     selection models). Percentile bootstrap CI over the whole procedure."""
-    yi = np.asarray(yi, float); vi = np.asarray(vi, float)
+    yi, vi = _validate_yi_vi(yi, vi, name="adaptive_shrink")
+    alpha = _validate_alpha(alpha)
     k = len(yi)
     if rng is None:
         rng = np.random.default_rng(0)
@@ -317,7 +320,8 @@ def ensemble_loo(yi, vi, alpha=0.05, n_boot=500, rng=None):
     squared standardized prediction error; weight ~ softmax(-mean error). The
     ensemble mu is the weighted average; CI by percentile bootstrap of the whole
     procedure."""
-    yi = np.asarray(yi, float); vi = np.asarray(vi, float)
+    yi, vi = _validate_yi_vi(yi, vi, name="ensemble_loo")
+    alpha = _validate_alpha(alpha)
     k = len(yi)
     if rng is None:
         rng = np.random.default_rng(0)

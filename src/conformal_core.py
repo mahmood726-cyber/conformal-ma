@@ -48,6 +48,49 @@ from scipy import stats as sp_stats
 
 
 # ---------------------------------------------------------------------------
+# Input validation (shared by every public entry point)
+# ---------------------------------------------------------------------------
+
+def _validate_yi_vi(yi, vi, name="input"):
+    """Coerce (yi, vi) to finite 1-D float arrays with strictly positive
+    variances, or raise a clear ``ValueError``/``TypeError``.
+
+    This is the single guard used by every public entry point so that malformed
+    input fails loudly at the boundary instead of silently propagating ``inf`` /
+    ``nan`` into the pooled estimate (e.g. a zero sampling variance yields an
+    infinite weight and an all-``nan`` fit). It never alters valid inputs -- for
+    any input the previous code accepted it returns the identical float arrays,
+    so no scientific output changes.
+
+    Returns
+    -------
+    (yi, vi) : the validated float ``np.ndarray`` pair.
+    """
+    try:
+        yi = np.asarray(yi, dtype=float)
+        vi = np.asarray(vi, dtype=float)
+    except (TypeError, ValueError) as exc:
+        raise TypeError(f"{name}: yi and vi must be numeric array_like ({exc})")
+    if yi.ndim != 1 or vi.ndim != 1:
+        raise ValueError(
+            f"{name}: yi and vi must be 1-D (got yi.ndim={yi.ndim}, "
+            f"vi.ndim={vi.ndim})")
+    if yi.shape != vi.shape:
+        raise ValueError(
+            f"{name}: yi and vi must have the same length "
+            f"(got {yi.shape[0]} and {vi.shape[0]})")
+    if not np.all(np.isfinite(yi)):
+        raise ValueError(f"{name}: yi contains non-finite values (nan/inf)")
+    if not np.all(np.isfinite(vi)):
+        raise ValueError(f"{name}: vi contains non-finite values (nan/inf)")
+    if np.any(vi <= 0):
+        raise ValueError(
+            f"{name}: vi (sampling variances) must be strictly positive; "
+            f"got a minimum of {float(vi.min())!r}")
+    return yi, vi
+
+
+# ---------------------------------------------------------------------------
 # DerSimonian-Laird random-effects pooling
 # ---------------------------------------------------------------------------
 
@@ -62,9 +105,14 @@ def dl_pool(yi, vi):
     Returns
     -------
     dict with mu, se_mu, tau2, Q, k. Matches metafor::rma(method="DL").
+
+    Raises
+    ------
+    ValueError
+        If ``k < 2``, lengths mismatch, any value is non-finite, or any
+        sampling variance is not strictly positive.
     """
-    yi = np.asarray(yi, float)
-    vi = np.asarray(vi, float)
+    yi, vi = _validate_yi_vi(yi, vi, name="dl_pool")
     k = len(yi)
     if k < 2:
         raise ValueError("dl_pool needs k >= 2")
@@ -188,11 +236,27 @@ def conformal_pi(yi, vi, fit, se_new, alpha=0.05):
 # Convenience: build all three from raw (yi, vi)
 # ---------------------------------------------------------------------------
 
+def _validate_alpha(alpha):
+    """0 < alpha < 1, else ValueError. Returns alpha as a float."""
+    alpha = float(alpha)
+    if not (0.0 < alpha < 1.0):
+        raise ValueError(f"alpha must be in (0, 1); got {alpha!r}")
+    return alpha
+
+
 def all_pis(yi, vi, alpha=0.05, se_new=None):
     """Fit DL and return {fit, standard, hksj, conformal}. se_new defaults to the
-    median observed standard error (we never peek at the future study's se)."""
-    yi = np.asarray(yi, float)
-    vi = np.asarray(vi, float)
+    median observed standard error (we never peek at the future study's se).
+
+    Raises ``ValueError`` on malformed (yi, vi), alpha outside (0, 1), or a
+    non-positive explicit ``se_new``.
+    """
+    yi, vi = _validate_yi_vi(yi, vi, name="all_pis")
+    alpha = _validate_alpha(alpha)
+    if se_new is not None:
+        se_new = float(se_new)
+        if not (se_new > 0 and math.isfinite(se_new)):
+            raise ValueError(f"se_new must be a finite positive number; got {se_new!r}")
     fit = dl_pool(yi, vi)
     if se_new is None:
         se_new = float(np.median(np.sqrt(vi)))

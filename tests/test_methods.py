@@ -154,3 +154,33 @@ def test_ensemble_weights_normalised_and_reproducible():
     assert sum(w.values()) == pytest.approx(1.0, abs=1e-2)  # rounded to 3 dp
     assert e1["mu"] == pytest.approx(e2["mu"], abs=1e-12)
     assert e1["ci_lo"] < e1["ci_hi"]
+
+
+# ---------------------------------------------------------------------------
+# Input validation on the estimator public entry points. Every public estimator
+# must reject a non-positive sampling variance loudly rather than propagate
+# inf/nan silently into the pooled mean. Deterministic + stochastic alike.
+# ---------------------------------------------------------------------------
+
+_ALL_PUBLIC = ("dl", "reml", "hksj", "pet_peese", "egger_gated",
+               "robust_redescend", "adaptive_shrink", "ensemble_loo")
+
+
+@pytest.mark.parametrize("name", _ALL_PUBLIC)
+def test_estimators_reject_nonpositive_variance(name):
+    fn = getattr(M, name)
+    with pytest.raises(ValueError, match="strictly positive"):
+        fn(np.array([0.1, 0.2, 0.3, 0.4]), np.array([0.01, 0.0, 0.02, 0.03]))
+
+
+@pytest.mark.parametrize("name", _ALL_PUBLIC)
+def test_estimators_reject_length_mismatch(name):
+    fn = getattr(M, name)
+    with pytest.raises(ValueError, match="same length"):
+        fn(np.array([0.1, 0.2, 0.3]), np.array([0.01, 0.02]))
+
+
+def test_estimators_reject_bad_alpha():
+    for bad in (0.0, 1.0, 2.0):
+        with pytest.raises(ValueError, match="alpha"):
+            M.dl(YI, VI, alpha=bad)
