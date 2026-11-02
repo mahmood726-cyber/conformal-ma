@@ -259,137 +259,135 @@ def load_review(rda_path):
 # MAIN
 # ═══════════════════════════════════════════════════
 
-def main():
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    print("Conformal Meta-Analysis")
-    print("=" * 40)
+# The evaluation reported in the manuscript and in data/output/conformal_loo_summary.json: honest
+# leave-one-out prediction coverage with the shared-scale intervals of src/conformal_core.py. Each held-out
+# study i is predicted from the OTHER k-1 studies at its own standard error and graded on its observed y_i.
+# (heldout_interval_coverage above keeps the original interval definitions, whose standard/HKSJ intervals omit
+# the held-out study's sampling variance; it is retained for its pinned tests and is not the reported analysis.)
+
+import argparse  # noqa: E402
+import sys  # noqa: E402
+
+sys.path.insert(0, str(ROOT / 'src'))
+import conformal_core as C  # noqa: E402
+
+METHODS = ('standard', 'hksj', 'conformal')
+
+
+def loo_coverage(yi, sei, alpha=0.05):
+    """Per-method honest LOO coverage for one review (k >= 5 so every fold keeps >= 4 studies)."""
+    yi = np.asarray(yi, float)
+    vi = np.asarray(sei, float) ** 2
+    k = len(yi)
+    if k < 5:
+        return None
+    hits = {m: 0 for m in METHODS}
+    folds = {m: 0 for m in METHODS}
+    for i in range(k):
+        pis = C.all_pis(np.delete(yi, i), np.delete(vi, i), alpha=alpha, se_new=float(np.sqrt(vi[i])))
+        for m in METHODS:
+            if pis[m] is None:
+                continue
+            folds[m] += 1
+            hits[m] += int(pis[m]['lo'] <= yi[i] <= pis[m]['hi'])
+    cov = {m: (hits[m] / folds[m] if folds[m] else float('nan')) for m in METHODS}
+    full = C.all_pis(yi, vi, alpha=alpha)
+    wr = (full['conformal']['width'] / full['standard']['width']
+          if full['standard']['width'] > 0 else float('nan'))
+    return {'cov': cov, 'hits': hits, 'folds': folds, 'tau2': full['fit']['tau2'],
+            'I2': C.i_squared(full['fit']['Q'], k), 'width_ratio_conf_std': wr}
+
+
+def _wilson(h, n, z=1.96):
+    if n == 0:
+        return (float('nan'), float('nan'))
+    p = h / n
+    d = 1 + z * z / n
+    c = p + z * z / (2 * n)
+    hw = z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5)
+    return ((c - hw) / d, (c + hw) / d)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description='Honest leave-one-out PI coverage on Pairwise70')
+    ap.add_argument('--data', type=Path, default=None,
+                    help='folder of Pairwise70 .rda files (else CONFORMAL_DATA_DIR / PAIRWISE70_DATA / sibling clone)')
+    ap.add_argument('--out', type=Path, default=Path(os.environ.get('CONFORMAL_OUT_DIR', str(OUTPUT_DIR))))
+    ap.add_argument('--alpha', type=float, default=0.05)
+    ap.add_argument('--min-k', type=int, default=5)
+    args = ap.parse_args(argv)
+    data = args.data or (Path(os.environ['CONFORMAL_DATA_DIR']) if os.environ.get('CONFORMAL_DATA_DIR')
+                         else resolve_pairwise_dir())
+    if not data.is_dir():
+        sys.exit(f'data dir not found: {data}')
+    args.out.mkdir(parents=True, exist_ok=True)
 
     t0 = time.time()
-    pairwise_dir = resolve_pairwise_dir()
-    rda_files = sorted(pairwise_dir.glob('*.rda'))
-    if not rda_files:
-        raise RuntimeError(f'No .rda files found in {pairwise_dir}')
-
     results = []
-    for rda in rda_files:
+    micro = {m: [0, 0] for m in METHODS}
+    for rda in sorted(data.glob('*.rda')):
         review = load_review(rda)
-        if review is None or review['k'] < 5:
+        if review is None or review['k'] < args.min_k:
             continue
-
-        yi, sei, k = review['yi'], review['sei'], review['k']
-
-        # Conformal prediction set
-        conf = conformal_prediction_set(yi, sei, alpha=0.05)
-        if conf is None:
+        r = loo_coverage(review['yi'], review['sei'], alpha=args.alpha)
+        if r is None:
             continue
-
-        # Standard PI
-        std = standard_prediction_interval(conf['theta'], conf['se_theta'], conf['tau2'], k, 0.05)
-
-        # HKSJ PI
-        hksj = hksj_prediction_interval(yi, sei, conf['theta'], conf['tau2'], k, 0.05)
-
-        # Held-out coverage for each method
-        coverage = heldout_interval_coverage(yi, sei)
-        cov_conformal = coverage['conformal']
-        cov_standard = coverage['standard']
-        cov_hksj = coverage['hksj']
-
-        # Width ratios
-        width_ratio_vs_standard = conf['conformal_width'] / std['standard_width'] if std and std['standard_width'] > 0 else 1
-        width_ratio_vs_hksj = conf['conformal_width'] / hksj['hksj_width'] if hksj and hksj['hksj_width'] > 0 else 1
-
-        row = {
-            'review_id': review['review_id'],
-            'k': k,
-            'scale': review['scale'],
-            'theta': round(conf['theta'], 4),
-            'tau2': round(conf['tau2'], 4),
-            'conformal_lo': round(conf['conformal_lo'], 4),
-            'conformal_hi': round(conf['conformal_hi'], 4),
-            'conformal_width': round(conf['conformal_width'], 4),
-            'standard_lo': round(std['standard_lo'], 4) if std else '',
-            'standard_hi': round(std['standard_hi'], 4) if std else '',
-            'standard_width': round(std['standard_width'], 4) if std else '',
-            'hksj_lo': round(hksj['hksj_lo'], 4) if hksj else '',
-            'hksj_hi': round(hksj['hksj_hi'], 4) if hksj else '',
-            'hksj_width': round(hksj['hksj_width'], 4) if hksj else '',
-            'hksj_scale_raw': round(hksj['hksj_scale_raw'], 4) if hksj else '',
-            'hksj_scale': round(hksj['hksj_scale'], 4) if hksj else '',
-            'cov_conformal': round(cov_conformal, 3),
-            'cov_standard': round(cov_standard, 3),
-            'cov_hksj': round(cov_hksj, 3),
-            'width_ratio_conf_std': round(width_ratio_vs_standard, 3),
-            'width_ratio_conf_hksj': round(width_ratio_vs_hksj, 3),
-            'conformal_wider': width_ratio_vs_standard > 1,
-        }
-        results.append(row)
-
-    elapsed = time.time() - t0
+        for m in METHODS:
+            micro[m][0] += r['hits'][m]
+            micro[m][1] += r['folds'][m]
+        results.append({'review_id': review['review_id'], 'k': review['k'], 'scale': review['scale'],
+                        'tau2': round(r['tau2'], 4), 'I2': round(r['I2'], 1),
+                        'cov_standard': round(r['cov']['standard'], 4),
+                        'cov_hksj': round(r['cov']['hksj'], 4),
+                        'cov_conformal': round(r['cov']['conformal'], 4),
+                        'width_ratio_conf_std': round(r['width_ratio_conf_std'], 3)})
     n = len(results)
+    elapsed = time.time() - t0
     if n == 0:
-        raise RuntimeError(
-            f'No eligible reviews were produced from {pairwise_dir}; '
-            'check the Pairwise70 schema and eligibility filters.'
-        )
-    print(f"  Processed: {n} reviews in {elapsed:.1f}s")
+        sys.exit('no reviews passed filtering')
 
-    # HEADLINE STATS
-    cov_conf = np.array([r['cov_conformal'] for r in results])
-    cov_std = np.array([r['cov_standard'] for r in results])
-    cov_hksj = np.array([r['cov_hksj'] for r in results])
-    width_ratios = np.array([r['width_ratio_conf_std'] for r in results])
+    def col(name):
+        return np.array([row[name] for row in results], float)
+    means = {m: float(np.nanmean(col(f'cov_{m}'))) for m in METHODS}
+    meds = {m: float(np.nanmedian(col(f'cov_{m}'))) for m in METHODS}
+    wr = col('width_ratio_conf_std')
+    micro_cov = {m: (micro[m][0] / micro[m][1] if micro[m][1] else float('nan')) for m in METHODS}
+    micro_ci = {m: _wilson(micro[m][0], micro[m][1]) for m in METHODS}
+    I2 = col('I2')
+    strata = {'low (<25)': I2 < 25, 'mod (25-75)': (I2 >= 25) & (I2 <= 75), 'high (>75)': I2 > 75}
+    strat_out = {}
+    for label, mask in strata.items():
+        if mask.sum() == 0:
+            continue
+        row = {m: round(float(np.nanmean(col(f'cov_{m}')[mask])), 4) for m in METHODS}
+        row['n'] = int(mask.sum())
+        strat_out[label] = row
 
-    # Coverage failure rate (below nominal 95%)
-    conf_undercov = np.sum(cov_conf < 0.90) / n * 100
-    std_undercov = np.sum(cov_std < 0.90) / n * 100
-    hksj_undercov = np.sum(cov_hksj < 0.90) / n * 100
+    print(f'reviews: {n}   held-out studies: {micro["standard"][1]}')
+    for m in METHODS:
+        print(f'  {m:10s} macro {means[m]:.4f}  micro {micro_cov[m]:.4f}  '
+              f'[{micro_ci[m][0]:.4f}, {micro_ci[m][1]:.4f}]')
 
-    conformal_wider = sum(1 for r in results if r['conformal_wider'])
-
-    print(f"\n{'='*55}")
-    print("COVERAGE COMPARISON (nominal 95%)")
-    print(f"{'='*55}")
-    print(f"  {'Method':20s} {'Mean Cov':>10s} {'Median':>10s} {'<90% (fail)':>12s}")
-    print(f"  {'Conformal':20s} {np.mean(cov_conf):>10.3f} {np.median(cov_conf):>10.3f} {conf_undercov:>10.1f}%")
-    print(f"  {'Standard PI':20s} {np.mean(cov_std):>10.3f} {np.median(cov_std):>10.3f} {std_undercov:>10.1f}%")
-    print(f"  {'HKSJ PI':20s} {np.mean(cov_hksj):>10.3f} {np.median(cov_hksj):>10.3f} {hksj_undercov:>10.1f}%")
-
-    print(f"\n  Conformal wider than standard: {conformal_wider}/{n} ({100*conformal_wider/n:.1f}%)")
-    print(f"  Mean width ratio (conformal/standard): {np.mean(width_ratios):.2f}")
-    print(f"  Median width ratio: {np.median(width_ratios):.2f}")
-
-    # KEY FINDING: reviews where standard PI fails but conformal succeeds
-    discordant = sum(1 for r in results if r['cov_standard'] < 0.85 and r['cov_conformal'] >= 0.90)
-    print(f"\n  Standard fails (<85% cov) but conformal holds (>=90%): {discordant}/{n} ({100*discordant/n:.1f}%)")
-
-    # EXPORT
     fields = list(results[0].keys())
-    with open(OUTPUT_DIR / 'conformal_results.csv', 'w', newline='', encoding='utf-8') as f:
-        writer = csv.DictWriter(f, fieldnames=fields)
-        writer.writeheader()
-        writer.writerows(results)
-
-    summary = {
-        'n_reviews': n,
-        'coverage': {
-            'conformal_mean': round(float(np.mean(cov_conf)), 3),
-            'standard_mean': round(float(np.mean(cov_std)), 3),
-            'hksj_mean': round(float(np.mean(cov_hksj)), 3),
-            'conformal_undercov_pct': round(conf_undercov, 1),
-            'standard_undercov_pct': round(std_undercov, 1),
-            'hksj_undercov_pct': round(hksj_undercov, 1),
-        },
-        'width': {
-            'conformal_wider_pct': round(100 * conformal_wider / n, 1),
-            'mean_ratio': round(float(np.mean(width_ratios)), 2),
-        },
-        'discordant': discordant,
-    }
-    with open(OUTPUT_DIR / 'conformal_summary.json', 'w', encoding='utf-8') as f:
+    with open(args.out / 'conformal_loo_results.csv', 'w', newline='', encoding='utf-8') as f:
+        w = csv.DictWriter(f, fieldnames=fields)
+        w.writeheader()
+        w.writerows(results)
+    summary = {'n_reviews': n, 'n_heldout_studies': micro['standard'][1], 'alpha': args.alpha,
+               'loo_coverage_macro_mean': {m: round(means[m], 4) for m in METHODS},
+               'loo_coverage_macro_median': {m: round(meds[m], 4) for m in METHODS},
+               'loo_coverage_micro': {m: round(micro_cov[m], 4) for m in METHODS},
+               'loo_coverage_micro_95CI': {m: [round(micro_ci[m][0], 4), round(micro_ci[m][1], 4)]
+                                           for m in METHODS},
+               'median_width_ratio_conf_std': round(float(np.nanmedian(wr)), 3),
+               'by_heterogeneity': strat_out,
+               'elapsed_seconds': round(elapsed, 1),
+               'note': 'Honest out-of-sample LOO: each held-out study predicted from the other k-1 at its own '
+                       'SE; no method sees its test point. macro = mean of per-review coverages; micro = pooled '
+                       'over all held-out studies.'}
+    with open(args.out / 'conformal_loo_summary.json', 'w', encoding='utf-8') as f:
         json.dump(summary, f, indent=2)
-
-    print(f"\n  Saved to {OUTPUT_DIR}/")
+    print(f'saved -> {args.out}/')
 
 
 if __name__ == '__main__':
