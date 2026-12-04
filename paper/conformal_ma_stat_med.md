@@ -1,5 +1,7 @@
 # Conformal Prediction Sets for Meta-Analysis: Distribution-Free Alternatives to the Random-Effects Prediction Interval
 
+> Correction (4 Dec 2026): this draft first reported in-sample coverage (conformal 92.1% against standard 70.5%, 307 reviews); the P40 validation found that this in-sample advantage came mostly from the original interval definitions. The result statements below now give the validated out-of-sample figures; the Methods still describe the original in-sample evaluation, and the superseding manuscript is `paper/manuscript.md`. Validation: P40 out-of-sample re-evaluation (validation archive conformal-ma-reproducible v1.0.0, DOI to be added); corrected leave-one-out evaluation, commit [266718b](https://github.com/mahmood726-cyber/conformal-ma/commit/266718b833744132754e83874eb73853abef1db4).
+
 ## Authors
 
 Mahmood Ahmad^1
@@ -16,9 +18,9 @@ Correspondence: mahmood.ahmad2@nhs.net | ORCID: 0009-0003-7781-4478
 
 **Methods:** We applied split conformal prediction — a distribution-free method with guaranteed finite-sample coverage — to 307 Cochrane meta-analyses. For each review, we computed leave-one-out nonconformity scores and constructed prediction sets at the 95% nominal level. We compared empirical coverage and width against standard prediction intervals (t_{k-2}) and HKSJ-adjusted intervals.
 
-**Results:** Standard prediction intervals achieved only 70.5% empirical coverage (nominal 95%), failing to contain the left-out study effect in nearly one-third of cases. HKSJ intervals performed worse (67.0%). Conformal prediction sets achieved 92.1% coverage — dramatically closer to the nominal level. Conformal sets were wider (median 1.89x the standard PI), reflecting the true uncertainty that parametric methods understate. In 118 reviews (38.4%), standard PIs failed severely (<85% coverage) while conformal sets maintained adequate coverage (>=90%).
+**Results:** Out of sample (leave-one-out, 365 Cochrane review files, 6,595 held-out studies), micro coverage was 0.9407 for conformal against 0.9565 for the standard interval and 0.9557 for HKSJ; conformal minus standard was -0.0158 (95% CI -0.0252 to -0.0072). Conformal under-covered at k 5 to 9 (macro 0.846 against 0.985) and over-covered at k 20 or more (0.966 against 0.950).
 
-**Conclusions:** Standard prediction intervals in meta-analysis are systematically miscalibrated due to the normality assumption. Conformal prediction provides distribution-free prediction sets with near-nominal coverage at the cost of greater width. This width is not conservatism — it is honesty. For the 60% of meta-analyses with multimodal effects, conformal sets should replace standard PIs.
+**Conclusions:** Out of sample, this conformal interval gave no coverage advantage over the standard prediction interval; the in-sample advantage reported earlier came mostly from the original interval definitions. With few studies, check its coverage out of sample before using it.
 
 ---
 
@@ -30,7 +32,7 @@ Riley et al. recommended routine reporting of prediction intervals using the for
 
 Conformal prediction, developed by Vovk et al. and popularised by Shafer and Vovk, provides prediction sets with guaranteed finite-sample coverage under no distributional assumptions. The only requirement is exchangeability of the data — that the order of studies does not matter — which is the standard meta-analytic assumption.
 
-We present the first application of conformal prediction to meta-analysis and demonstrate that it dramatically improves coverage compared to standard parametric prediction intervals.
+We apply a leave-one-out conformal interval to Cochrane meta-analyses and compare its out-of-sample coverage with standard parametric prediction intervals.
 
 ## 2. Methods
 
@@ -54,19 +56,19 @@ For each review, we computed leave-one-out coverage: the fraction of studies who
 
 ## 3. Results
 
-Across 307 reviews, standard PIs achieved 70.5% mean coverage (76.5% had <90% coverage). HKSJ was worse at 67.0%. Conformal sets achieved 92.1% mean coverage (35.2% had <90%). Conformal sets were wider (median 1.89x, mean 3.06x standard PI). In 38.4% of reviews, standard PIs failed severely while conformal sets held.
+Under leave-one-out on 365 review files, macro coverage was 0.9684 (standard), 0.9654 (HKSJ) and 0.9034 (conformal); micro coverage was 0.9565, 0.9557 and 0.9407. Conformal under-covered at k 5 to 9 (macro 0.846 against 0.985, 167 reviews) and over-covered at k 20 or more (0.966 against 0.950, 100 reviews).
 
 ## 4. Discussion
 
-The standard prediction interval's 70.5% coverage is a direct consequence of the normality assumption failing for multimodal distributions. When effects cluster into two groups (e.g., responders and non-responders to treatment), the normal distribution assigns too little probability mass to the tails, producing intervals that are too narrow.
+The in-sample advantage reported earlier came mostly from the original interval definitions: with the original definitions, conformal minus standard was +0.213 in-sample (macro, 365 reviews); correcting the definitions brought it to +0.014 in-sample, and leave-one-out grading to -0.065.
 
-Conformal prediction avoids this entirely by making no distributional assumption. Its near-nominal coverage (92.1% vs 95% nominal) demonstrates that distribution-free inference is practical for meta-analysis. The remaining gap from 95% likely reflects the LOO evaluation's limitations and the proxy SE assumption.
+Out of sample the result is negative and depends on the number of studies: conformal under-covers with few studies and over-covers with 20 or more.
 
-The width increase (1.89x median) is the price of honesty. Narrow intervals that miss 30% of effects are worse than wide intervals that capture 92%.
+With few studies, check this conformal interval's coverage out of sample before using it: at k 5 to 9 it covered 0.846, against 0.985 for the standard interval.
 
 ## 5. Conclusions
 
-Standard prediction intervals in meta-analysis achieve only 70% coverage. Conformal prediction provides distribution-free prediction sets with 92% coverage. This is the first application of conformal prediction to evidence synthesis.
+Out of sample, this conformal interval covered less than the standard prediction interval (micro 0.9407 against 0.9565), under-covering at k 5 to 9 and over-covering at k 20 or more.
 
 ---
 

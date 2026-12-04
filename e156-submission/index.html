@@ -204,6 +204,7 @@ body{
     <div class="masthead-label">E156 Micro-Paper</div>
     <h1 id="title"></h1>
     <div class="byline" id="byline"></div>
+    <p class="byline" id="correction-note">Correction (4 Dec 2026): earlier versions stated in-sample coverage of 92.1% (conformal) against 70.5% (standard) across 307 reviews; the P40 validation found that this in-sample advantage came mostly from the original interval definitions. <a href="https://github.com/mahmood726-cyber/conformal-ma/commit/266718b833744132754e83874eb73853abef1db4">Validation: P40 out-of-sample re-evaluation (validation archive conformal-ma-reproducible v1.0.0, DOI to be added); the corrected leave-one-out evaluation is commit 266718b</a>.</p>
   </header>
 
   <section class="body-section">
@@ -251,8 +252,8 @@ body{
 
 <script>
 const D = {
-  "title": "Conformal Prediction Intervals for Meta-Analysis: Distribution-Free Coverage Across 307 Cochrane Reviews",
-  "summary": "Conformal prediction intervals achieve 92.1% empirical coverage vs 70.5% for standard intervals across 307 Cochrane reviews.",
+  "title": "Conformal Prediction Intervals for Meta-Analysis: Out-of-Sample Coverage Across 365 Cochrane Review Files",
+  "summary": "Out of sample (leave-one-out, 365 Cochrane review files, 6,595 held-out studies), conformal prediction intervals covered 0.9407 of held-out studies against 0.9565 for standard intervals, and under-covered at k 5 to 9 (0.846 against 0.985).",
   "type": "methods",
   "primary_estimand": "Prediction interval coverage probability",
   "study_count": null,
@@ -261,12 +262,12 @@ const D = {
   "date": "2026-03-26",
   "certainty": "",
   "app": "ConformalMA Pipeline v1.0",
-  "data": "307 Cochrane systematic reviews (Pairwise70 dataset)",
+  "data": "365 Cochrane review files (Pairwise70 dataset)",
   "code": "https://github.com/mahmood726-cyber/conformal-ma",
   "doi": "",
   "protocol": "",
   "source_article": "",
-  "body": "Can distribution-free prediction intervals provide guaranteed coverage for the next study effect in meta-analysis without assuming normality? Conformal prediction was adapted for random-effects meta-analysis using leave-one-out nonconformity scores from DerSimonian-Laird estimates, then applied to 307 Cochrane reviews with at least four studies each, comparing coverage against standard and HKSJ prediction intervals. The method computes standardized residuals for each left-out study, takes the calibrated quantile, and projects the interval using median standard error as proxy for next-study variance. Conformal prediction intervals achieved 92.1% mean empirical coverage compared with 70.5% for standard and 67.0% for HKSJ intervals across 307 reviews. Standard intervals exhibited undercoverage in 76.5% of reviews, while conformal intervals were wider by a factor of 3.06 but maintained finite-sample guarantees. These findings suggest conventional prediction intervals systematically understate uncertainty about future study effects in heterogeneous meta-analyses. However, the limitation of wider intervals means conformal sets may be too conservative for clinical decisions requiring precise effect boundaries.",
+  "body": "Does a leave-one-out conformal prediction interval cover the effect in a new study better than the standard random-effects prediction interval out of sample? We used Cochrane-derived Pairwise70 data, 365 review files with at least five studies and 6,595 held-out studies, comparing standard, HKSJ and conformal intervals. Each study was held out and predicted from the others at its own standard error; independent R code (metafor) recomputed every real-data fit and interval. Under leave-one-out, micro coverage was 0.9407 for conformal against 0.9565 for standard, a difference of -0.0158 (95% CI -0.0252 to -0.0072). Conformal under-covered at k 5 to 9 (macro 0.846 against 0.985) and over-covered at k 20 or more (0.966 against 0.950). The in-sample advantage reported earlier came mostly from the original interval definitions, and out of sample conformal offered no coverage gain. This is one corpus graded against observed study estimates, not known true effects, and the result depends on the number of studies.",
   "validation": {
     "status": "pass",
     "checks": [
@@ -315,31 +316,31 @@ const D = {
   "sentences": [
     {
       "role": "Question",
-      "text": "Can distribution-free prediction intervals provide guaranteed coverage for the next study effect in meta-analysis without assuming normality?"
+      "text": "Does a leave-one-out conformal prediction interval cover the effect in a new study better than the standard random-effects prediction interval out of sample?"
     },
     {
       "role": "Dataset",
-      "text": "Conformal prediction was adapted for random-effects meta-analysis using leave-one-out nonconformity scores from DerSimonian-Laird estimates, then applied to 307 Cochrane reviews with at least four studies each, comparing coverage against standard and HKSJ prediction intervals."
+      "text": "We used Cochrane-derived Pairwise70 data, 365 review files with at least five studies and 6,595 held-out studies, comparing standard, HKSJ and conformal intervals."
     },
     {
       "role": "Method",
-      "text": "The method computes standardized residuals for each left-out study, takes the calibrated quantile, and projects the interval using median standard error as proxy for next-study variance."
+      "text": "Each study was held out and predicted from the others at its own standard error; independent R code (metafor) recomputed every real-data fit and interval."
     },
     {
       "role": "Primary result",
-      "text": "Conformal prediction intervals achieved 92.1% mean empirical coverage compared with 70.5% for standard and 67.0% for HKSJ intervals across 307 reviews."
+      "text": "Under leave-one-out, micro coverage was 0.9407 for conformal against 0.9565 for standard, a difference of -0.0158 (95% CI -0.0252 to -0.0072)."
     },
     {
       "role": "Robustness",
-      "text": "Standard intervals exhibited undercoverage in 76.5% of reviews, while conformal intervals were wider by a factor of 3.06 but maintained finite-sample guarantees."
+      "text": "Conformal under-covered at k 5 to 9 (macro 0.846 against 0.985) and over-covered at k 20 or more (0.966 against 0.950)."
     },
     {
       "role": "Interpretation",
-      "text": "These findings suggest conventional prediction intervals systematically understate uncertainty about future study effects in heterogeneous meta-analyses."
+      "text": "The in-sample advantage reported earlier came mostly from the original interval definitions, and out of sample conformal offered no coverage gain."
     },
     {
       "role": "Boundary",
-      "text": "However, the limitation of wider intervals means conformal sets may be too conservative for clinical decisions requiring precise effect boundaries."
+      "text": "This is one corpus graded against observed study estimates, not known true effects, and the result depends on the number of studies."
     }
   ],
   "primary_plot": {},
