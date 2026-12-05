@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Conformal Prediction Intervals for Meta-Analysis: Distribution-Free Coverage Across 307 Cochrane Reviews</title>
+<title>Conformal Prediction Intervals for Meta-Analysis: Out-of-Sample Coverage Across 365 Cochrane Review Files</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#FDFCFA;color:#1a1a1a;line-height:1.7}
@@ -25,9 +25,10 @@ h1{font-size:1.8rem;margin-bottom:.5rem}
 <body>
 <div class="page">
   <div class="badge">E156 Project</div>
-  <h1>Conformal Prediction Intervals for Meta-Analysis: Distribution-Free Coverage Across 307 Cochrane Reviews</h1>
+  <h1>Conformal Prediction Intervals for Meta-Analysis: Out-of-Sample Coverage Across 365 Cochrane Review Files</h1>
   <div class="meta">Mahmood Ahmad &middot; Methods &middot; 2026-03-26</div>
-  <p class="summary">Conformal prediction intervals achieve 92.1% empirical coverage vs 70.5% for standard intervals across 307 Cochrane reviews.</p>
+  <p class="summary">Out of sample (leave-one-out, 365 Cochrane review files, 6,595 held-out studies), conformal prediction intervals covered 0.9407 of held-out studies against 0.9565 for standard intervals, and under-covered at k 5 to 9 (0.846 against 0.985).</p>
+  <p class="summary" style="font-size:.9rem;color:#7A5A10">Correction (4 Dec 2026): earlier versions stated in-sample coverage of 92.1% (conformal) against 70.5% (standard) across 307 reviews; the P40 validation found that this in-sample advantage came mostly from the original interval definitions. <a href="https://github.com/mahmood726-cyber/conformal-ma/commit/266718b833744132754e83874eb73853abef1db4">Validation: P40 out-of-sample re-evaluation (validation archive conformal-ma-reproducible v1.0.0, DOI to be added); the corrected leave-one-out evaluation is commit 266718b</a>.</p>
   <div class="links">
     <a href="e156-submission/index.html" class="card">E156 Micro-Paper (interactive reader)</a>
     <a href="e156-submission/assets/dashboard.html" class="card app">Dashboard (interactive app)</a>
