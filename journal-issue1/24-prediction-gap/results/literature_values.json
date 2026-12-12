@@ -1,0 +1,8 @@
+{
+ "_note": "Numbers quoted from other publications, transcribed on 12 December 2026 from the PubMed abstract or PubMed Central full text (or, for the Handbook, the web page). They are not results of this study.",
+ "inthout2016": {"pmid": "27406637", "source": "PMC4947751 full text", "n_sig_i2pos": 479, "pct_pi_null": 72.4, "years": [2009, 2013], "n_incl": 347},
+ "alamer2021": {"pmid": "33595098", "source": "PMC9555293 full text, Table 1", "n_analyses": 65931, "n_sig": 18549, "n_sig_pi_null": 8452, "pct_sig_pi_null_of_all": 12.8},
+ "siemens2022": {"pmid": "34932271", "source": "PubMed abstract", "n": 261, "pct_pi_null": 74.7, "n_pi_null": 195},
+ "alamer2025": {"pmid": "40569092", "source": "PMC12204203 full text", "n_analyses": 27692, "pct_table2_m4_m5_m10": [99.156, 96.405, 83.267], "correction_pmid": "42030039"},
+ "earlier_project_claim": {"source": "author's earlier repository, not re-run here", "conformal_pct": 91.9, "standard_pct": 70.6}
+}

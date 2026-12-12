@@ -20,3 +20,6 @@ Items follow Murad and Wang 2017 and the STROBE items that apply to analyses of 
 | Data and code availability | Placeholders | [OWNER TO CONFIRM] |
 | Ethics, funding, COI, authorship, AI use | Placeholders / drafted | [OWNER TO CONFIRM] |
 | Reference verification | Partly | existence checked by CrossRef; not read in full; Handbook 6.5 claim unverified |
+
+## 12 December 2026
+The table above refers to the earlier version (manuscript_v1.md). The reporting-topic table for the revised paper is in supplement.md, section S6.

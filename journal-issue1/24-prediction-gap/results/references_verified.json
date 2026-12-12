@@ -1,0 +1,280 @@
+{
+ "10.1136/bmj.d549": {
+  "title": "Interpretation of random effects meta-analyses",
+  "journal": "BMJ",
+  "year": 2011,
+  "volume": "342",
+  "issue": "feb10 2",
+  "pages": "d549-d549",
+  "authors": [
+   "Riley",
+   "Higgins",
+   "Deeks"
+  ],
+  "type": "journal-article",
+  "pmid": "21310794"
+ },
+ "10.1111/j.1467-985X.2008.00552.x": {
+  "title": "A Re-Evaluation of Random-Effects Meta-Analysis",
+  "journal": "Journal of the Royal Statistical Society Series A: Statistics in Society",
+  "year": 2009,
+  "volume": "172",
+  "issue": "1",
+  "pages": "137-159",
+  "authors": [
+   "Higgins",
+   "Thompson",
+   "Spiegelhalter"
+  ],
+  "type": "journal-article",
+  "pmid": "19381330"
+ },
+ "10.1136/bmjopen-2015-010247": {
+  "title": "Plea for routinely presenting prediction intervals in meta-analysis",
+  "journal": "BMJ Open",
+  "year": 2016,
+  "volume": "6",
+  "issue": "7",
+  "pages": "e010247",
+  "authors": [
+   "IntHout",
+   "Ioannidis",
+   "Rovers",
+   "Goeman"
+  ],
+  "type": "journal-article",
+  "pmid": "27406637"
+ },
+ "10.1016/j.jclinepi.2011.09.012": {
+  "title": "Robust meta-analytic conclusions mandate the provision of prediction intervals in meta-analysis summaries",
+  "journal": "Journal of Clinical Epidemiology",
+  "year": 2012,
+  "volume": "65",
+  "issue": "5",
+  "pages": "503-510",
+  "authors": [
+   "Graham",
+   "Moran"
+  ],
+  "type": "journal-article",
+  "pmid": "22265586"
+ },
+ "10.1111/eci.13524": {
+  "title": "Empirical assessment of prediction intervals in Cochrane meta‐analyses",
+  "journal": "European Journal of Clinical Investigation",
+  "year": 2021,
+  "volume": "51",
+  "issue": "7",
+  "pages": "e13524",
+  "authors": [
+   "Al Amer",
+   "Lin"
+  ],
+  "type": "journal-article",
+  "pmid": "33595098"
+ },
+ "10.1002/jrsm.1543": {
+  "title": "Reevaluation of statistically significant meta‐analyses in advanced cancer patients using the <scp>Hartung–Knapp</scp> method and prediction intervals—A methodological study",
+  "journal": "Research Synthesis Methods",
+  "year": 2022,
+  "volume": "13",
+  "issue": "3",
+  "pages": "330-341",
+  "authors": [
+   "Siemens",
+   "Meerpohl",
+   "Rohe",
+   "Buroh",
+   "Schwarzer",
+   "Becker"
+  ],
+  "type": "journal-article",
+  "pmid": "34932271"
+ },
+ "10.1111/jep.70172": {
+  "title": "Prediction Performance of Earlier Studies for Later Studies in Cochrane Reviews",
+  "journal": "Journal of Evaluation in Clinical Practice",
+  "year": 2025,
+  "volume": "31",
+  "issue": "4",
+  "pages": "e70172",
+  "authors": [
+   "Al Amer",
+   "Lin"
+  ],
+  "type": "journal-article",
+  "pmid": "40569092"
+ },
+ "10.1111/jep.70443": {
+  "title": "Correction to “Prediction Performance of Earlier Studies for Later Studies in Cochrane Reviews”",
+  "journal": "Journal of Evaluation in Clinical Practice",
+  "year": 2026,
+  "volume": "32",
+  "issue": "3",
+  "pages": "e70443",
+  "authors": [],
+  "type": "journal-article",
+  "pmid": "42030039"
+ },
+ "10.1002/sim.7140": {
+  "title": "Random effects meta‐analysis: Coverage performance of 95\n                    <i>%</i>\n                    confidence and prediction intervals following REML estimation",
+  "journal": "Statistics in Medicine",
+  "year": 2017,
+  "volume": "36",
+  "issue": "2",
+  "pages": "301-317",
+  "authors": [
+   "Partlett",
+   "Riley"
+  ],
+  "type": "journal-article",
+  "pmid": "27714841"
+ },
+ "10.1177/0962280218773520": {
+  "title": "Prediction intervals for random-effects meta-analysis: A confidence distribution approach",
+  "journal": "Statistical Methods in Medical Research",
+  "year": 2019,
+  "volume": "28",
+  "issue": "6",
+  "pages": "1689-1702",
+  "authors": [
+   "Nagashima",
+   "Noma",
+   "Furukawa"
+  ],
+  "type": "journal-article",
+  "pmid": "29745296"
+ },
+ "10.1017/rsm.2025.10055": {
+  "title": "Assessing the properties of the prediction interval in random-effects meta-analysis",
+  "journal": "Research Synthesis Methods",
+  "year": 2026,
+  "volume": "17",
+  "issue": "3",
+  "pages": "517-537",
+  "authors": [
+   "Mátrai",
+   "Kói",
+   "Sipos",
+   "Farkas"
+  ],
+  "type": "journal-article",
+  "pmid": "41992906"
+ },
+ "10.1186/1471-2288-14-25": {
+  "title": "The Hartung-Knapp-Sidik-Jonkman method for random effects meta-analysis is straightforward and considerably outperforms the standard DerSimonian-Laird method",
+  "journal": "BMC Medical Research Methodology",
+  "year": 2014,
+  "volume": "14",
+  "issue": "1",
+  "pages": "25",
+  "authors": [
+   "IntHout",
+   "Ioannidis",
+   "Borm"
+  ],
+  "type": "journal-article",
+  "pmid": "24548571"
+ },
+ "10.1002/sim.791": {
+  "title": "On tests of the overall treatment effect in meta‐analysis with normally distributed responses",
+  "journal": "Statistics in Medicine",
+  "year": 2001,
+  "volume": "20",
+  "issue": "12",
+  "pages": "1771-1782",
+  "authors": [
+   "Hartung",
+   "Knapp"
+  ],
+  "type": "journal-article",
+  "pmid": "11406840"
+ },
+ "10.1002/sim.1262": {
+  "title": "A simple confidence interval for meta‐analysis",
+  "journal": "Statistics in Medicine",
+  "year": 2002,
+  "volume": "21",
+  "issue": "21",
+  "pages": "3153-3159",
+  "authors": [
+   "Sidik",
+   "Jonkman"
+  ],
+  "type": "journal-article",
+  "pmid": "12375296"
+ },
+ "10.1002/sim.2514": {
+  "title": "Confidence intervals for the amount of heterogeneity in meta‐analysis",
+  "journal": "Statistics in Medicine",
+  "year": 2007,
+  "volume": "26",
+  "issue": "1",
+  "pages": "37-52",
+  "authors": [
+   "Viechtbauer"
+  ],
+  "type": "journal-article",
+  "pmid": "16463355"
+ },
+ "10.18637/jss.v036.i03": {
+  "title": "Conducting Meta-Analyses in\n                    <i>R</i>\n                    with the\n                    <b>metafor</b>\n                    Package",
+  "journal": "Journal of Statistical Software",
+  "year": 2010,
+  "volume": "36",
+  "issue": "3",
+  "pages": null,
+  "authors": [
+   "Viechtbauer"
+  ],
+  "type": "journal-article",
+  "pmid": null
+ },
+ "10.1136/ebmed-2017-110713": {
+  "title": "Guidelines for reporting meta-epidemiological methodology research",
+  "journal": "Evidence Based Medicine",
+  "year": 2017,
+  "volume": "22",
+  "issue": "4",
+  "pages": "139-142",
+  "authors": [
+   "Murad",
+   "Wang"
+  ],
+  "type": "journal-article",
+  "pmid": "28701372"
+ },
+ "10.1016/S0140-6736(07)61602-X": {
+  "title": "The Strengthening the Reporting of Observational Studies in Epidemiology (STROBE) statement: guidelines for reporting observational studies",
+  "journal": "The Lancet",
+  "year": 2007,
+  "volume": "370",
+  "issue": "9596",
+  "pages": "1453-1457",
+  "authors": [
+   "von Elm",
+   "Altman",
+   "Egger",
+   "Pocock",
+   "Gøtzsche",
+   "Vandenbroucke"
+  ],
+  "type": "journal-article",
+  "pmid": "18064739"
+ },
+ "10.1007/978-3-031-06649-8": {
+  "title": "Algorithmic Learning in a Random World",
+  "journal": "",
+  "year": 2022,
+  "volume": null,
+  "issue": null,
+  "pages": null,
+  "authors": [
+   "Vovk",
+   "Gammerman",
+   "Shafer"
+  ],
+  "type": "book",
+  "pmid": null
+ }
+}

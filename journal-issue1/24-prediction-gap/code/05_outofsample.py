@@ -57,7 +57,8 @@ for r in P.itertuples(index=False):
         rec[n + "|cov"] = np.nan if iv is None else float(iv[0] <= ynew <= iv[1])
         rec[n + "|w"] = np.nan if iv is None else iv[1] - iv[0]
     rows.append(rec)
-pd.DataFrame(rows).to_csv(R / "oos_time.csv", index=False)
+full = pd.DataFrame(rows); full.to_csv(PAPER / "work" / "oos_time_full.csv", index=False)
+full.drop(columns=["ynew", "se_new", "year_last"]).to_csv(R / "oos_time.csv", index=False)   # no study-level values in results/
 json.dump(elig, open(R / "oos_eligibility.json", "w"), indent=1); print("B time-ordered", elig, round(time.time() - t0, 1), flush=True)
 
 # ---------------- B4 LOO and B5 in-sample
