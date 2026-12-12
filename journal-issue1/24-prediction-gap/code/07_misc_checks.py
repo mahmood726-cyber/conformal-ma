@@ -3,7 +3,7 @@
 import json, pickle
 from pathlib import Path
 import numpy as np, pandas as pd, pyreadr
-PAPER = Path(__file__).resolve().parent.parent; R = PAPER / "results"; D = Path("C:/Projects/Pairwise70/data")
+PAPER = Path(__file__).resolve().parent.parent; R = PAPER / "results"; D = PAPER.parents[2] / "Pairwise70" / "data"
 A = pd.read_csv(R / "analyses.csv"); S = pickle.load(open(PAPER / "work" / "studies.pkl", "rb"))
 rng = np.random.default_rng(20261209)
 cand = A[A.use_A_primary & A.measure.isin(["OR", "RR"])]

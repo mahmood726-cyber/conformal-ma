@@ -5,7 +5,7 @@ Nothing here is peer reviewed or accepted. All drafting and review so far was by
 "[OWNER TO CONFIRM]" marks facts only the owner can supply. Cochrane study-level data are never included.
 
 ## 24-prediction-gap
-- **Status:** REVISED 12 Dec, not independently reviewed, not gate-passed
-- **Done:** Rewritten around prevalence and next-study coverage; conformal comparison moved to supplement.md; number check 202/202. The headline share depends on how the CI and PI are built (about half to three quarters). Not new: IntHout 2016 (PMID 27406637) and others. The older 92% vs 70% conformal claim in this repo was circular.
-- **Open:** Independent review of this version; human steps in HUMAN_STEPS.md; Cochrane permission wording.
+- **Status:** REVISED 12 Dec after AI referee (major revision); not re-reviewed
+- **Done:** For binary outcomes the coverage test barely tests the prediction interval, because the held-out study own error makes up most of the variance (median 80.7%). One cited study was misreported and is corrected. Prior knowledge of the results is now stated.
+- **Open:** Re-review; a human re-analysis; Cochrane permission wording; owner facts; journal (JATS) build.
 

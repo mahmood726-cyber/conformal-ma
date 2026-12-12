@@ -1,4 +1,4 @@
-# Supplement: Prediction intervals that include the null in significant Cochrane meta-analyses
+# Supplement: Prediction intervals that include no effect in significant Cochrane meta-analyses: dependence on how intervals are calculated, and a test against the last-published study
 
 ## S1. The planned conformal interval and the in-sample comparison
 
@@ -76,7 +76,7 @@ One randomly drawn analysis per review gave a mean coverage of 97.4% for REML t(
 
 ## S4. Checks of the calculations
 
-In 443 analyses (3 to 269 studies; 184 with tau squared zero to within 1e-12) the estimation code and metafor differed by at most 4.8e-12 in the pooled effect, 1.8e-11 in tau squared and 2.0e-10 in any limit; verdicts on significance and on whether the PI included the null agreed in all 443. A second re-computation from the raw review files, also written by an AI system, agreed for 60 randomly chosen analyses of the significance question and 80 of the coverage question. These checks test arithmetic, not the choice of analyses or the accuracy of the source data.
+In 443 analyses (3 to 269 studies; 184 with tau squared zero to within 1e-12) the estimation code and metafor differed by at most 4.8e-12 in the pooled effect, 1.8e-11 in tau squared and 2.0e-10 in any limit; verdicts on significance and on whether the PI included the null agreed in all 443. A second re-computation from the raw review files, also written by an AI system, agreed for 60 randomly chosen analyses of the significance question and 80 of the coverage question. Re-running the preparation, fitting, summary, coverage and post hoc scripts from the review files in a separate copy reproduced the saved result files. These checks test arithmetic, not the choice of analyses or the accuracy of the source data.
 
 ## S5. Plan and deviations
 
@@ -92,24 +92,36 @@ Deviations from the plan:
 6. Added on 9 December 2026, after a first review: counts with tau squared zero, distinct study sets, and coverage expected from the conformal construction.
 7. Added on 12 December 2026: matched-multiplier definitions, the approximations of earlier studies, weighting, selection, tie and normal-multiplier analyses, and the back-test of all later studies.
 8. The plan stated that IntHout and colleagues used t(k-2); their worked example uses k-1.
+9. Added on 12 December 2026 after a further review, all post hoc: the fixed set of analyses significant under every CI definition, the variance shares in the coverage test, and the standard-error check for mean differences.
 
-## S6. Reporting topics
+## S6. Reporting items
 
-No reporting guideline fits a methodological study of this kind exactly. The topics below are drawn from meta-epidemiology guidance and STROBE; the wording is ours.
+No reporting guideline fits a methodological study of this kind exactly. The items of the STROBE statement for observational studies are listed below, applied to reviews and analyses rather than people; the short labels are ours.
 
-| Topic | Where reported |
-|---|---|
-| Design in title and abstract | Abstract |
-| Background and objectives | Introduction |
-| Plan, timing, deviations | Methods; S5 |
-| Data source and permission | Methods: Data; Declarations (details to be supplied) |
-| Eligibility and flow | Methods: Data; Results |
-| Variables, effect measures, statistical methods | Methods |
-| Dependence between analyses | Methods; Results: Weighting and clustering |
-| Selection bias | Results: Selection; S3 |
-| Sensitivity analyses | Tables 1 and 2; S2 |
-| Limitations | Discussion |
-| Funding, interests, data and code | Declarations |
+| Item | Topic | Where reported |
+|---|---|---|
+| 1 | Title and abstract | Title; structured abstract (the design is a secondary analysis of published reviews) |
+| 2 | Background and rationale | Introduction |
+| 3 | Objectives | Introduction, last paragraph; Methods: Design and plan |
+| 4 | Study design | Methods: Design and plan |
+| 5 | Setting and dates | Methods: Data (source and retrieval date to be supplied) |
+| 6 | Participants (here: reviews and analyses) | Methods: Data; coverage eligibility |
+| 7 | Variables | Methods: Data; Significance and prediction intervals |
+| 8 | Data sources and measurement | Methods: Data, including standard-error checks |
+| 9 | Bias | Methods: Clustering, weighting and selection; Results: Selection |
+| 10 | Study size | All eligible analyses were used; no sample size calculation (Results, first paragraph) |
+| 11 | Quantitative variables | Methods; strata in Table 3 and S2 |
+| 12 | Statistical methods | Methods; missing years and ties: coverage section; sensitivity analyses: Tables 1 and 2 |
+| 13 | Participant flow | Results, first paragraph and coverage section (no diagram) |
+| 14 | Descriptive data | Results, first paragraph; S3 |
+| 15 | Outcome data | Tables 1 to 4 |
+| 16 | Main results | Results, with 95% intervals; relative and absolute risk not applicable |
+| 17 | Other analyses | Results: weighting, selection, back-test; S1 to S3 |
+| 18 | Key results | Discussion: Main findings |
+| 19 | Limitations | Discussion: Limitations |
+| 20 | Interpretation | Discussion; Conclusions |
+| 21 | Generalisability | Discussion: Limitations |
+| 22 | Funding | Declarations (to be supplied) |
 
 ## Supplementary references
 

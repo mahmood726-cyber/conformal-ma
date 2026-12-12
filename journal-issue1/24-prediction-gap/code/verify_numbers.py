@@ -69,16 +69,39 @@ assert prim["n_sig"] == D["planned_primary_zCI_t(k-1)PI"]["n_sig"] and prim["n_s
 assert min(tb) > 95
 
 # ---------------------------------------------------------------- abstract
-m(f"{n(prep['files'])} Cochrane review data files",
-  f"{n(prep['use_A_primary'])} random-effects meta-analyses ({n(prep['reviews_primary'])} reviews) with at least three studies",
-  f"{p(prim['pct'])}% (95% interval {ci(*prim['ci95_cluster'])}) of {n(prim['n_sig'])} significant analyses",
-  f"with each review weighted equally, {p(k1['review_weighted']['pct'])}%",
-  f"the share was {p(z['pct'])}% (normal), {p(t1['pct'])}% (t, k-1) and {p(t2['pct'])}% (t, k-2), and it was {p(hk['pct'])}% with the Hartung-Knapp method",
-  f"({n(oos['time_ordered']['n'])} analyses, {n(oos['time_ordered']['reviews'])} reviews), the REML interval with t on k-1 covered {p(tb[0])}% ({ci(cov(M1)[0].ci_lo, cov(M1)[0].ci_hi)})",
-  f"four related t-based intervals covered {p(min(tb[1:]))}% to {p(max(tb[1:]))}%",
-  f"With the normal multiplier coverage was {p(zc['pct'])}% ({ci(zc['lo'], zc['hi'])}; post hoc)",
-  f"Reweighting to all {n(elig['k_ge5'])} candidate analyses gave {p(PS[M1]['pct'])}%",
-  f"covered less ({p(r6.cov_pct)}%)")
+RC = J("referee_checks.json"); CS, VS, MD = RC["common_set"], RC["variance_share_pct"], RC["md_se_check"]
+defs_all = [prim["pct"], alt["pct"]] + matched
+m(f"{n(prep['files'])} Cochrane review files",
+  f"{n(prep['use_A_primary'])} meta-analyses ({n(prep['reviews_primary'])} reviews) with at least three studies",
+  f"{p(prim['pct'])}% (95% interval {ci(*prim['ci95_cluster'])}) of {n(prim['n_sig'])} significant meta-analyses",
+  f"this and six other calculations, the share ranged from {p(min(defs_all))}% to {p(max(defs_all))}%",
+  f"Among the {n(CS['n'])} meta-analyses that were significant with every method, changing only the PI multiplier gave {p(CS['pi_normal']['pct'])}% to {p(CS['pi_t_k2']['pct'])}%",
+  f"In the prediction test ({n(oos['time_ordered']['n'])} meta-analyses), the main interval contained the last result in {p(tb[0])}% ({ci(cov(M1)[0].ci_lo, cov(M1)[0].ci_hi)})",
+  f"{p(os_('dtype','binary',M1).cov_pct)}% for yes/no outcomes and {p(os_('dtype','continuous',M1).cov_pct)}% for outcomes measured on a scale",
+  f"(median {p(VS['binary']['own_median'])}%)", f"contained {p(r6.cov_pct)}%")
+K_ = lit["known_to_planner"]
+m(f"had put the share at {p(K_['earlier_share_pct'])}%", f"expected coverage of about {K_['expected_standard_coverage_pct'][0]}% to {K_['expected_standard_coverage_pct'][1]}%")
+assert f"{K_['earlier_share_pct']}%" in (ROOT / "code" / "PLAN.txt").read_text(encoding="utf-8")
+# added after referee review
+assert MD["share_within_1pct"] == 1.0 and CS["pi_t_k1"]["n_incl"] <= CS["n"]
+ratio = lambda meth: f"{os_('all', 'all', meth).median_width_ratio_to_M1:.2f}"
+bd, cd_ = os_("dtype", "binary", M1), os_("dtype", "continuous", M1)
+m(f"all {n(MD['n_rows'])} study rows agreed within 1%", "under all five definitions of the CI",
+  f"Among the {n(CS['n'])} analyses ({CS['reviews']} reviews) that were significant under all five CI definitions, the share including the null was {p(CS['pi_normal']['pct'])}% with a normal PI multiplier, {p(CS['pi_t_k1']['pct'])}% with t(k-1) and {p(CS['pi_t_k2']['pct'])}% with t(k-2)",
+  f"In {p(X['pct_tau2_ci_lb_pos'])}% of the primary set, the lower limit of the 95% interval",
+  f"Median widths relative to REML with t(m-1) were {ratio(M2)} for REML with t(m-2), {ratio(M3)} for REML with Hartung-Knapp, {ratio(M4)} for DerSimonian-Laird with t(m-2) and {ratio(M5)} for",
+  f"For continuous outcomes it was {p(cd_.cov_pct)}% ({ci(cd_.ci_lo, cd_.ci_hi)}), and for binary outcomes {p(bd.cov_pct)}% ({ci(bd.ci_lo, bd.ci_hi)})",
+  f"a median {p(VS['binary']['own_median'])}% of the predictive variance for binary outcomes and {p(VS['continuous']['own_median'])}% for continuous outcomes; tau squared made up {p(VS['binary']['tau2_median'])}% and {p(VS['continuous']['tau2_median'])}%",
+  "with fewer than 19 earlier studies the version tested cannot reach 95%",
+  "which cannot reach 95% with few studies", "covered more than 95% overall",
+  f"it moved the share from {p(z['pct'])}% to {p(alt['pct'])}%",
+  f"Across seven definitions the share ran from {p(min(defs_all))}% to {p(max(defs_all))}%",
+  f"from {p(CS['pi_normal']['pct'])}% to {p(CS['pi_t_k2']['pct'])}%", "below 95% for continuous outcomes",
+  f"ranged from {p(min(defs_all))}% to {p(max(defs_all))}% according to")
+for label, lev in [("Binary data", "binary"), ("Continuous data", "continuous"), ("Generic inverse variance", "giv")]:
+    r, a_ = st("dtype", lev, "t(k-1)"); _, b_ = st("dtype", lev, "t(k-2)")
+    m(f"| {label} | {n(r.n_sig)} | {a_} | {b_} |")
+s("fixed set of analyses significant under every CI definition")
 # ---------------------------------------------------------------- introduction
 I, A1, Sm = lit["inthout2016"], lit["alamer2021"], lit["siemens2022"]
 assert round(100 * I["n_incl"] / I["n_sig_i2pos"], 1) == I["pct_pi_null"] and round(100 * Sm["n_pi_null"] / Sm["n"], 1) == Sm["pct_pi_null"]
@@ -120,9 +143,9 @@ def t1planned(a, b, key):   # planned rows quote the planned bootstrap in preval
 m(t1planned("Normal (planned primary)", "t(k-1)", "V1_primary_REML_Wald_t(k-1)"), t1planned("Normal (planned)", "t(k-2)", "V2_REML_Wald_t(k-2)"),
   t1row("Normal", "Normal", z), t1row("t(k-1)", "t(k-1)", t1), t1row("t(k-2)", "t(k-2)", t2),
   t1planned("Hartung-Knapp, t(k-1) (planned)", "t(k-1)", "V4_REML_HKSJ_knha_t(k-1)"), t1row("Review Manager prompted choice", "matched", rm))
-H = ph["A_approx_IntHout"]; AR = ph["A_definitions_all_rows"]; a2, a1 = AR["matched_t(k-2)_t(k-2)"], AR["t(k-1)CI_t(k-2)PI"]
+H = ph["A_approx_IntHout"]; AR = ph["A_definitions_all_rows"]; a2 = AR["matched_t(k-2)_t(k-2)"]
 m(f"gave {p(H['pct'])}% ({n(H['n_incl'])} of {n(H['n_sig_tau2pos'])} analyses; {ci(H['lo'], H['hi'])}), close to their {p(I['pct_pi_null'])}%",
-  f"gave {p(a2['pct'])}% of significant analyses ({n(a2['n_incl'])} of {n(a2['n_sig'])}) with k-2 for the CI and {p(a1['pct'])}% ({n(a1['n_incl'])} of {n(a1['n_sig'])}) with k-1",
+  f"gave {p(a2['pct'])}% of significant analyses ({n(a2['n_incl'])} of {n(a2['n_sig'])})",
   f"higher than their {A1pct}%",
   f"upper limit of tau squared it was {p(V['V11_exploratory_PI_with_tau2_upper_QP_limit']['pct'])}%")
 
@@ -190,9 +213,7 @@ m(f"first 4, 5 and 10 studies covered {a3(lambda k: BT[k]['per_study']['pct'])} 
   f"covered in {a3(lambda k: BT[k]['all_later_covered']['pct'])} of analyses",
   f"reported {a3(lambda k: pub[k]['reported_pct'])} for the same values of m", "counts in their Table 2")
 # discussion and conclusions
-m(f"to {prim['pct']:.0f}% to {alt['pct']:.0f}% with a Wald CI",
-  "slightly more than 95% and the normal-multiplier interval slightly less",
-  f"In {n(prep['use_A_primary'])} Cochrane meta-analyses", f"covered {p(min(tb))}% to {p(max(tb))}% of last-published studies")
+m(f"In {n(prep['use_A_primary'])} Cochrane meta-analyses", f"covered {p(min(tb))}% to {p(max(tb))}% of last-published studies")
 
 # ---------------------------------------------------------------- supplement
 ec = lit["earlier_project_claim"]
@@ -260,7 +281,7 @@ s("The plan file is dated 9 December 2026", "stated inside it (16:35)", "modific
   "Added on 9 December 2026", "Added on 12 December 2026")
 
 # ---------------------------------------------------------------- run
-NOTATION = [r"\[[0-9]+(?:[-,][0-9]+)*\]", r"\[S1\]", r"t\([km]-[12]\)", r"\b[km]-[12]\b", r"\bn\+1\b", r"n/\(n\+1\)", r"\bI2\b", r"95% (?:PI|CI|prediction|confidence|interval|percentile|coverage)", r"Pairwise70",
+NOTATION = [r"^\| \d{1,2} (?=\| )", r"^9\. ", r"Tables 1 to 4", r"\[[0-9]+(?:[-,][0-9]+)*\]", r"\[S1\]", r"t\([km]-[12]\)", r"\b[km]-[12]\b", r"\bn\+1\b", r"n/\(n\+1\)", r"\bI2\b", r"95% (?:PI|CI|prediction|confidence|interval|percentile|coverage)", r"Pairwise70",
             r"\b(?:Table|Tables|Figure) S?[0-9](?: and [0-9])?", r"\bsections? S[0-9]", r"^#{2,3} S[0-9](?:\.[0-9])?", r"\*\*Figure S?[0-9]\.\*\*",
             r"\bS[1-6]\b", r"^\d\. ", r"figures/figure[0-9a-z_]+\.png", r"^S1\. "]
 fails, npass, uncovered = [], 0, []
