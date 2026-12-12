@@ -1,5 +1,8 @@
 suppressMessages(library(metafor))
-P <- "C:/Projects/journal-issue1/papers/24-prediction-gap/"
+# Paths are relative to this script; the data folder comes from PAIRWISE70_DIR, with the same default as 01_prepare.py.
+here <- dirname(normalizePath(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value=TRUE)[1])))
+P <- paste0(normalizePath(file.path(here, "..", ".."), winslash="/"), "/")
+DATA <- Sys.getenv("PAIRWISE70_DIR", unset=file.path(P, "..", "..", "..", "Pairwise70", "data"))
 O <- read.csv(paste0(P,"results/oos_time.csv")); A <- read.csv(paste0(P,"results/analyses.csv"))
 
 set.seed(4242); O <- O[O$bad_year=="False",]; samp <- O[sample(nrow(O),80),]
@@ -8,7 +11,7 @@ dl <- function(y,v){ w<-1/v; mu<-sum(w*y)/sum(w); Q<-sum(w*(y-mu)^2); C<-sum(w)-
 out <- list()
 for(i in seq_len(nrow(samp))){
   s <- samp[i,]; a <- A[A$review==s$review&A$group==s$group&A$number==s$number,]
-  e <- new.env(); load(paste0("C:/Projects/Pairwise70/data/",s$review,".rda"),envir=e); d<-get(ls(e)[1],e)
+  e <- new.env(); load(paste0(DATA,"/",s$review,".rda"),envir=e); d<-get(ls(e)[1],e)
   x <- d[d$Analysis.group==s$group & d$Analysis.number==s$number,]
   m <- as.numeric(x$Mean); lo<-as.numeric(x$CI.start); hi<-as.numeric(x$CI.end); yr <- as.numeric(x$Study.year)
   if(a$scale=="ratio"){ok<-is.finite(m)&is.finite(lo)&is.finite(hi)&m>0&lo>0&hi>0; y<-log(m); se<-(log(hi)-log(lo))/(2*Z)} else {ok<-is.finite(m)&is.finite(lo)&is.finite(hi); y<-m; se<-(hi-lo)/(2*Z)}

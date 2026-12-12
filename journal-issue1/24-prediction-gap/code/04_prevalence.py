@@ -3,6 +3,7 @@ Cluster-aware: bootstrap over reviews (2000, seed 20261209). Writes results/prev
 import json
 from pathlib import Path
 import numpy as np, pandas as pd
+from pi_core import Z975
 PAPER = Path(__file__).resolve().parent.parent; R = PAPER / "results"
 A = pd.read_csv(R / "analyses.csv"); F = pd.read_csv(R / "fits.csv")
 D = F.merge(A, on=["review", "group", "number"], suffixes=("", "_a"))
@@ -76,6 +77,16 @@ for col in ["kbin", "i2bin", "scale", "dtype"]:
             r = summarise(g, excl0(g.ci_lo, g.ci_hi), incl0(g[plo], g[phi]))
             strata.append(dict(stratum=col, level=str(lev), convention=tag, **{k: v for k, v in r.items() if k != "ci95_cluster"},
                                ci_lo=r.get("ci95_cluster", [None, None])[0], ci_hi=r.get("ci95_cluster", [None, None])[1]))
+# post hoc (panel review, 12 December 2026): normal multiplier for both the CI and the PI. A separate generator with
+# the planned seed, so that the planned intervals above are unchanged.
+rng = np.random.default_rng(20261209)
+half = Z975 * np.sqrt(P.tau2 + P.se ** 2)
+Pz = P.assign(piz_lo=P.mu - half, piz_hi=P.mu + half)
+for col in ["kbin", "i2bin", "scale", "dtype"]:
+    for lev, g in Pz.groupby(col, observed=True):
+        r = summarise(g, excl0(g.ci_lo, g.ci_hi), incl0(g.piz_lo, g.piz_hi))
+        strata.append(dict(stratum=col, level=str(lev), convention="normal", **{k: v for k, v in r.items() if k != "ci95_cluster"},
+                           ci_lo=r.get("ci95_cluster", [None, None])[0], ci_hi=r.get("ci95_cluster", [None, None])[1]))
 pd.DataFrame(strata).to_csv(R / "prevalence_strata.csv", index=False)
 json.dump(dict(variants=R_, extra=extra), open(R / "prevalence.json", "w"), indent=1, default=float)
 for k, v in R_.items():

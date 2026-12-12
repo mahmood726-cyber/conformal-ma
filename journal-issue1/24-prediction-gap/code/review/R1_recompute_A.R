@@ -1,12 +1,15 @@
 suppressMessages(library(metafor))
-P <- "C:/Projects/journal-issue1/papers/24-prediction-gap/"
+# Paths are relative to this script; the data folder comes from PAIRWISE70_DIR, with the same default as 01_prepare.py.
+here <- dirname(normalizePath(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value=TRUE)[1])))
+P <- paste0(normalizePath(file.path(here, "..", ".."), winslash="/"), "/")
+DATA <- Sys.getenv("PAIRWISE70_DIR", unset=file.path(P, "..", "..", "..", "Pairwise70", "data"))
 A <- read.csv(paste0(P,"results/analyses.csv")); F <- read.csv(paste0(P,"results/fits.csv"))
 A <- A[A$use_A_primary=="True" | A$use_A_primary==TRUE,]
 cat("primary n", nrow(A), "\n")
 set.seed(777); samp <- A[sample(nrow(A), 60),]
 Z <- qnorm(.975)
 getdat <- function(rev,g,n){
-  e <- new.env(); load(paste0("C:/Projects/Pairwise70/data/",rev,".rda"), envir=e); d <- get(ls(e)[1], e)
+  e <- new.env(); load(paste0(DATA,"/",rev,".rda"), envir=e); d <- get(ls(e)[1], e)
   x <- d[d$Analysis.group==g & d$Analysis.number==n,]; x }
 res <- list(); symm <- c()
 for(i in seq_len(nrow(samp))){

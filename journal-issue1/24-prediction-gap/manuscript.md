@@ -1,4 +1,4 @@
-# Prediction intervals that include no effect in significant Cochrane meta-analyses: dependence on how intervals are calculated, and a test against the last-published study
+# Prediction intervals in Cochrane meta-analyses: how often they include no effect depends on how they are calculated
 
 **Article type:** Research (meta-research).
 
@@ -16,13 +16,13 @@
 
 ## Abstract
 
-**Background:** A meta-analysis combines studies and gives an average effect. A 95% prediction interval (PI) shows the range where the effect in a new, similar study may lie. Earlier research found that many statistically significant meta-analyses have a PI that includes no effect. We asked how much this share depends on the way the intervals are calculated, and how often such intervals contain the result of the most recent study.
+**Background:** A meta-analysis combines studies into an average effect. A 95% prediction interval (PI) shows where the effect in a new, similar study may lie. Earlier research found that many statistically significant meta-analyses have a PI that includes no effect. We asked how much that share depends on how the intervals are calculated, and how often intervals built from earlier studies contain the result of the last-published study.
 
-**Methods:** We re-analysed data from 595 Cochrane review files, using 5,049 meta-analyses (444 reviews) with at least three studies. A result was significant when the 95% confidence interval for the average excluded no effect. The planned calculation used a smaller multiplier for the confidence interval than for the PI. After seeing the results, we also tried the same multiplier for both. To test prediction, we built an interval from the earlier studies of a meta-analysis and checked whether it contained the result of the last-published study. This interval also allows for chance error there.
+**Methods:** This secondary analysis used 595 Cochrane review data files; the main set had 5,049 meta-analyses (444 reviews) with at least three studies. A result was significant when the 95% confidence interval for the average excluded no effect. The planned calculation used a smaller multiplier for the confidence interval than for the PI. After seeing the results, we also used the same multiplier for both, as Cochrane's Review Manager software does. To test prediction, an interval built from the earlier studies, allowing for chance error in the new one, was compared with the last-published result.
 
-**Results:** With the planned calculation, 72.3% (95% interval 68.6 to 76.1) of 2,065 significant meta-analyses had a PI that included no effect. Across this and six other calculations, the share ranged from 49.5% to 78.3%. Among the 1,168 meta-analyses that were significant with every method, changing only the PI multiplier gave 53.2% to 62.0% (post hoc). In the prediction test (1,948 meta-analyses), the main interval contained the last result in 96.7% (95.3 to 97.9) of cases: 98.5% for yes/no outcomes and 93.2% for outcomes measured on a scale. For yes/no outcomes, chance error in the single new study made up most of the predicted spread (median 80.7%), so the test says little about the PI itself. A planned conformal method, which cannot reach 95% with few studies, contained 89.4%.
+**Results:** Of 2,065 significant meta-analyses, 72.3% (95% interval 68.6 to 76.1) had a PI including no effect with the planned calculation, and 51.5% (46.7 to 56.3) with a normal multiplier for both intervals. The choice Review Manager prompts gave 49.5%. Across seven calculations the range was 49.5% to 78.3%. Among 1,168 meta-analyses significant under all five confidence-interval definitions, changing only the PI multiplier gave 53.2% to 62.0% (post hoc). In the prediction test (1,948 meta-analyses), the main interval contained the last result in 96.7% (95.3 to 97.9) of cases: 98.5% for yes/no outcomes and 93.2% for outcomes measured on a scale. For yes/no outcomes, chance error in the single new study made up most of the predicted spread (median 80.7%). A planned alternative (conformal) method, which cannot reach 95% with few studies, contained 89.4%.
 
-**Conclusions:** The share of significant Cochrane meta-analyses with a PI including no effect depends substantially on how the intervals are calculated. Reports should state the method for both intervals. The prediction test does not show that the PIs reported in reviews are accurate. This extends earlier work.
+**Conclusions:** How often significant results have a PI including no effect depends substantially on the calculation, so reports should state the method used for both intervals. The prediction test does not show that PIs reported in reviews are accurate.
 
 ## Introduction
 
@@ -38,7 +38,7 @@ We therefore do not claim that either question is new. We add three things. Firs
 
 ### Design and plan
 
-This is a secondary analysis of aggregate data from published Cochrane reviews. The questions, eligibility rules, primary definition, interval methods and main sensitivity analyses were written down before any result for this set of analyses had been computed. The plan was not registered and carries no independent time stamp. Its author already knew that an earlier analysis of the same review files, with a different grouping of rows and different methods, had put the share at 71.9%, and expected coverage of about 96% to 97% for standard intervals from an earlier unpublished project. Analyses labelled post hoc were added after the planned results were known. Reporting follows the meta-epidemiology guidance of Murad and Wang [18] and relevant STROBE items [19] (Supplement, section S6).
+This is a secondary analysis of aggregate data from published Cochrane reviews. The questions, eligibility rules, primary definition, interval methods and main sensitivity analyses were written down before any result for this set of analyses had been computed. The plan was not registered and carries no independent time stamp. Before the plan was written, a result of 71.9% from an analysis of the same review files with a different grouping of rows and different methods was known, and coverage of about 96% to 97% was expected for standard intervals. Analyses labelled post hoc were added after the planned results were known. Reporting follows the meta-epidemiology guidance of Murad and Wang [18] and relevant STROBE items [19] (Supplement, section S6).
 
 ### Data
 
@@ -54,7 +54,7 @@ The planned definition uses a normal multiplier for the CI and a t multiplier fo
 
 ### Coverage of the last-published study
 
-Eligible analyses in the primary set had at least five studies, a year for every study and a single latest year. The latest study was predicted from the m = k-1 earlier ones. The target was its observed effect, so each interval also included the squared standard error of that study; this is wider than the PI for a true effect that reviews report. The five planned methods were REML with t(m-1), REML with t(m-2), REML with Hartung-Knapp variance and t(m-1), DerSimonian-Laird with t(m-2), and DerSimonian-Laird with floored Hartung-Knapp variance and t(m-1). We also planned a leave-one-out analysis, ignoring order. A conformal interval and a test of how an earlier unpublished in-sample comparison of ours had favoured it were planned too; both are reported in the Supplement (section S1), including the unfavourable result for the conformal interval.
+Eligible analyses in the primary set had at least five studies, a year for every study and a single latest year. The latest study was predicted from the m = k-1 earlier ones. The target was its observed effect, so each interval also included the squared standard error of that study; this is wider than the PI for a true effect that reviews report. The five planned methods were REML with t(m-1), REML with t(m-2), REML with Hartung-Knapp variance and t(m-1), DerSimonian-Laird with t(m-2), and DerSimonian-Laird with floored Hartung-Knapp variance and t(m-1). We also planned a leave-one-out analysis, ignoring order. A conformal interval was planned too; it is reported in the Supplement (section S1), including its unfavourable result.
 
 Post hoc, we added the REML interval with a normal multiplier, and a back-test closer to reference [8]: in binary-outcome analyses, the first 4, 5 or 10 studies predicted every later study.
 
@@ -65,6 +65,10 @@ All intervals for proportions are 95% percentile intervals from 2,000 resamples 
 ### Checks and deviations
 
 The estimation code was compared with metafor [17] on 443 analyses. During this check the planned REML algorithm was replaced by a search for the global maximum, because one likelihood had two maxima. We also excluded 12 analyses with impossible study years after first seeing the coverage results; unfiltered results are in the Supplement, which lists all deviations (section S5).
+
+### Use of artificial intelligence
+
+An AI system (Claude, Anthropic, used through Claude Code) [OWNER TO CONFIRM: model and version] wrote the analysis plan and code, ran the analyses, searched the literature, checked references and drafted the article, under the author's direction. Checks by other AI agents, including a re-computation from the raw review files, are not independent human verification. No person has independently repeated the analysis. The author is responsible for the content.
 
 ## Results
 
@@ -88,7 +92,7 @@ Under the planned primary definition 1,492 of 2,065 significant analyses (72.3%;
 
 The approximation of the design of IntHout and colleagues gave 71.8% (51 of 71 analyses; 60.6 to 81.7), close to their 72.4% [4]. Following Al Amer and Lin [6] on all rows, with a t-based CI and a PI with t(k-2), gave 60.7% of significant analyses (1,492 of 2,458), higher than their 45.6%. We took k-2 for their CI because they report that PIs equalled CIs when tau squared was zero. Their selection of reviews and analyses differs, and they excluded studies with no events in either group; we could not attribute the gap.
 
-Other planned choices changed the primary figure less (Table 2). Within the primary definition the share rose steeply with heterogeneity (Table 3; Figure 1). Under the exploratory upper limit of tau squared it was 98.2%; this mixes uncertainty about tau squared with the quantity of interest and is not an estimate we recommend.
+Other planned choices changed the primary figure less (Table 2). Within the primary definition the share rose steeply with heterogeneity (Table 3; Figure 1). The pattern by number of studies depends on the multipliers. With a normal multiplier for both intervals (post hoc), the share rose from 21.3% at three studies to 82.7% at 20 or more. The high share at three studies under the planned definition therefore mainly reflects the difference between the two multipliers. The rise with heterogeneity was present under both. Under the exploratory upper limit of tau squared it was 98.2%; this mixes uncertainty about tau squared with the quantity of interest and is not an estimate we recommend.
 
 **Table 2.** Planned sensitivity analyses of estimator and analysis set (normal CI unless stated).
 
@@ -106,25 +110,25 @@ Other planned choices changed the primary figure less (Table 2). Within the prim
 
 **Table 3.** Primary-set strata (share of significant analyses with a PI including the null, %, 95% interval).
 
-| Stratum | Significant | t(k-1) | t(k-2) |
-|---|---|---|---|
-| 3 studies | 347 | 79.3 (73.2 to 86.3) | 98.3 (96.4 to 99.7) |
-| 4 studies | 262 | 70.6 (61.7 to 80.2) | 83.6 (77.2 to 90.2) |
-| 5 to 9 studies | 713 | 69.0 (64.5 to 73.6) | 72.4 (68.2 to 76.9) |
-| 10 to 19 studies | 488 | 65.8 (57.3 to 74.5) | 65.8 (57.0 to 74.4) |
-| 20 or more studies | 255 | 85.9 (77.6 to 93.4) | 85.9 (77.9 to 93.4) |
-| I2 below 25% | 852 | 48.7 (43.5 to 53.9) | 61.0 (56.1 to 65.6) |
-| I2 25 to 75% | 640 | 83.3 (77.2 to 89.5) | 85.8 (80.8 to 91.0) |
-| I2 above 75% | 573 | 94.9 (91.6 to 97.8) | 95.5 (92.5 to 98.2) |
-| Ratio measures | 1,140 | 66.8 (61.6 to 72.2) | 73.5 (69.0 to 78.1) |
-| Difference measures | 925 | 79.0 (74.5 to 83.3) | 84.1 (80.4 to 87.7) |
-| Binary data | 1,049 | 67.3 (61.8 to 73.2) | 73.8 (69.2 to 78.2) |
-| Continuous data | 833 | 79.2 (74.4 to 83.8) | 84.6 (80.9 to 88.2) |
-| Generic inverse variance | 183 | 68.9 (58.2 to 80.1) | 74.9 (64.3 to 85.2) |
+| Stratum | Significant | Planned: t(k-1) | Planned: t(k-2) | Normal CI and PI (post hoc) |
+|---|---|---|---|---|
+| 3 studies | 347 | 79.3 (73.2 to 86.3) | 98.3 (96.4 to 99.7) | 21.3 (16.6 to 27.0) |
+| 4 studies | 262 | 70.6 (61.7 to 80.2) | 83.6 (77.2 to 90.2) | 35.1 (26.7 to 44.2) |
+| 5 to 9 studies | 713 | 69.0 (64.5 to 73.6) | 72.4 (68.2 to 76.9) | 55.5 (49.7 to 61.2) |
+| 10 to 19 studies | 488 | 65.8 (57.3 to 74.5) | 65.8 (57.0 to 74.4) | 59.4 (50.9 to 67.8) |
+| 20 or more studies | 255 | 85.9 (77.6 to 93.4) | 85.9 (77.9 to 93.4) | 82.7 (74.1 to 90.6) |
+| I2 below 25% | 852 | 48.7 (43.5 to 53.9) | 61.0 (56.1 to 65.6) | 11.6 (7.3 to 17.4) |
+| I2 25 to 75% | 640 | 83.3 (77.2 to 89.5) | 85.8 (80.8 to 91.0) | 71.9 (65.7 to 78.9) |
+| I2 above 75% | 573 | 94.9 (91.6 to 97.8) | 95.5 (92.5 to 98.2) | 88.0 (83.3 to 92.1) |
+| Ratio measures | 1,140 | 66.8 (61.6 to 72.2) | 73.5 (69.0 to 78.1) | 43.1 (37.4 to 49.6) |
+| Difference measures | 925 | 79.0 (74.5 to 83.3) | 84.1 (80.4 to 87.7) | 61.8 (55.2 to 68.3) |
+| Binary data | 1,049 | 67.3 (61.8 to 73.2) | 73.8 (69.2 to 78.2) | 43.3 (36.5 to 50.2) |
+| Continuous data | 833 | 79.2 (74.4 to 83.8) | 84.6 (80.9 to 88.2) | 61.5 (54.0 to 68.4) |
+| Generic inverse variance | 183 | 68.9 (58.2 to 80.1) | 74.9 (64.3 to 85.2) | 53.0 (40.0 to 66.4) |
 
-![Two bar charts of the share of significant analyses whose prediction interval includes the null under the primary definition. A, by number of studies: with t on k-1, 3 studies 79.3, 4 studies 70.6, 5 to 9 studies 69.0, 10 to 19 studies 65.8, 20 or more 85.9 per cent; with t on k-2, 98.3, 83.6, 72.4, 65.8, 85.9. B, by I squared: with t on k-1, below 25 per cent 48.7, 25 to 75 per cent 83.3, above 75 per cent 94.9; with t on k-2, 61.0, 85.8, 95.5. Bars show 95 per cent intervals.](figures/figure1_pi_includes_null.png)
+![Two bar charts of the share of significant analyses whose prediction interval includes the null under three definitions. A, by number of studies: with t on k-1, 3 studies 79.3, 4 studies 70.6, 5 to 9 studies 69.0, 10 to 19 studies 65.8, 20 or more 85.9 per cent; with t on k-2, 98.3, 83.6, 72.4, 65.8, 85.9; with normal multipliers for both intervals, 21.3, 35.1, 55.5, 59.4, 82.7. B, by I squared: with t on k-1, below 25 per cent 48.7, 25 to 75 per cent 83.3, above 75 per cent 94.9; with t on k-2, 61.0, 85.8, 95.5; with normal multipliers, 11.6, 71.9, 88.0. Bars show 95 per cent intervals.](figures/figure1_pi_includes_null.png)
 
-**Figure 1.** Significant analyses whose 95% PI includes the null, by number of studies (A) and I2 (B), with a Wald CI and two PI multipliers.
+**Figure 1.** Significant analyses whose 95% PI includes the null, by number of studies (A) and I2 (B): Wald CI with two t multipliers for the PI (planned), and normal multipliers for both intervals (post hoc).
 
 ### Weighting and clustering
 
@@ -164,7 +168,7 @@ In binary-outcome analyses, REML intervals with t(m-2) from the first 4, 5 and 1
 
 ### Main findings
 
-A significant average effect frequently came with a PI that included no effect, but how frequently depended on construction. Across seven definitions the share ran from 49.5% to 78.3%. Part of that spread arises because the CI method decides which results count as significant; on a fixed set of analyses the PI multiplier alone moved the share by less, from 53.2% to 62.0%. The multiplier still matters: among all results significant with the Wald CI, it moved the share from 51.5% to 78.3%. The planned primary definition is at the high end. It follows the Handbook formula for the PI [3] but not Review Manager's matched multipliers, so it should not be read as the share that Cochrane forest plots would display. The closeness of our primary figure to that of IntHout and colleagues [4] is not by itself a replication, since the definitions differ; the closer approximation of their design did give a similar value.
+A significant average effect frequently came with a PI that included no effect, but how frequently depended on construction. Across seven definitions the share ran from 49.5% to 78.3%. Part of that spread arises because the CI method decides which results count as significant; on a fixed set of analyses the PI multiplier alone moved the share by less, from 53.2% to 62.0%. The multiplier still matters: among all results significant with the Wald CI, it moved the share from 51.5% to 78.3%. The planned primary definition is at the high end. It follows the Handbook formula for the PI [3] but not Review Manager's matched multipliers, so it should not be read as the share that Cochrane forest plots would display. The closeness of our primary figure to that of IntHout and colleagues [4] is not by itself a replication, since the definitions differ; the closer approximation of their design gave a similar value, on only 71 analyses.
 
 For the last-published study, the t-based intervals covered more than 95% overall but not for every data type: point estimates were below 95% for continuous outcomes. For binary outcomes most of the predictive variance was the sampling error of the single new study. With sparse data, that error rests on a normal approximation and zero-cell corrections, which may make intervals wide; we did not test this. These intervals are for an observed effect, so the result does not validate the narrower PI for a true effect. Simulations show under-coverage of conventional PIs in some settings with small heterogeneity and unequal study sizes [10]; averages over many analyses cannot exclude this for particular meta-analyses.
 
@@ -174,11 +178,11 @@ A statement that a given share of significant meta-analyses has a PI crossing th
 
 ### Limitations
 
-The review files are a collection of uncertain representativeness, and results may not apply to other reviews. Only analyses with a verified effect measure were used, and the primary set excluded analyses with several subgroups or repeated study labels. Resampling reviews and equal weighting address dependence within a review, but not studies or reviews that overlap across reviews. A PI assumes normally distributed true effects, which we did not test, and tau squared is imprecise with few studies. Normal approximations and zero-cell corrections for sparse binary data were taken as stored and not varied. The coverage test cannot separate the calibration of the heterogeneity part of an interval from that of the held-out study's own error. "Last published" rests on the year in the study label. Analyses without years or with ties are handled only by indirect checks. The matched definitions, fixed set, weighting, selection, variance-share and back-test analyses were post hoc. The plan was not registered, its author had seen related earlier results, and no person independent of the work has repeated the analysis. The literature search was targeted, not systematic.
+The review files are a collection of uncertain representativeness, and results may not apply to other reviews. Only analyses with a verified effect measure were used, and the primary set excluded analyses with several subgroups or repeated study labels. We pooled every eligible analysis with a random-effects model, whatever model the review authors used and whether or not they reported a pooled estimate, so these are not all meta-analyses that were published as such. Resampling reviews and equal weighting address dependence within a review, but not studies or reviews that overlap across reviews. A PI assumes normally distributed true effects, which we did not test, and tau squared is imprecise with few studies. Normal approximations and zero-cell corrections for sparse binary data were taken as stored and not varied. The coverage test cannot separate the calibration of the heterogeneity part of an interval from that of the held-out study's own error. "Last published" rests on the year in the study label. Analyses without years or with ties are handled only by indirect checks. The matched definitions, fixed set, weighting, selection, variance-share and back-test analyses were post hoc. The plan was not registered, its author had seen related earlier results, and no person independent of the work has repeated the analysis. The literature search was targeted, not systematic.
 
 ## Conclusions
 
-In 5,049 Cochrane meta-analyses, the share of significant results with a PI that included no effect ranged from 49.5% to 78.3% according to how the CI and PI were built. t-based intervals for the next observed study covered 96.6% to 97.3% of last-published studies overall, a figure that differed by data type and is weak evidence about the PI for a true effect. Both questions had been studied before; the contribution here is to show how definition, weighting and sample selection affect the answers.
+In 5,049 Cochrane meta-analyses, the share of significant results with a PI that included no effect ranged from 49.5% to 78.3% according to how the CI and PI were built. t-based intervals for an observed effect covered 96.6% to 97.3% of last-published studies overall, a figure that differed by data type and is weak evidence about the PI for a true effect. Both questions had been studied before; the contribution here is to show how definition, weighting and sample selection affect the answers.
 
 ## Declarations
 
@@ -186,7 +190,7 @@ In 5,049 Cochrane meta-analyses, the share of significant results with a PI that
 
 **Funding:** [OWNER TO CONFIRM: funding, or "No specific funding was received."]
 
-**Competing interests:** The author is an editor of the journal to which this article is submitted [OWNER TO CONFIRM]; an independent editor must handle it with external peer review, and the author must take no part in decisions about it. The author wrote the software that read the review files, wrote the earlier unpublished conformal analysis re-examined in the Supplement, and maintains the Pairwise70 package [OWNER TO CONFIRM]. [OWNER TO CONFIRM: any other interests.]
+**Competing interests:** The author is an editor of the journal to which this article is submitted [OWNER TO CONFIRM]; an independent editor must handle it with external peer review, and the author must take no part in decisions about it. The author wrote the software that read the review files, wrote the earlier unpublished conformal analysis whose interval is tested in the Supplement, and maintains the Pairwise70 package [OWNER TO CONFIRM]. [OWNER TO CONFIRM: any other interests.]
 
 **Ethics approval and consent:** Only aggregate data from published reviews were used; no ethics approval was sought [OWNER TO CONFIRM]. Consent for publication is not applicable.
 

@@ -1,7 +1,7 @@
 """Step 3: validate pi_core against metafor (R 4.6.0). Sample: 80 random analyses in each of 5 k strata (seed 20261209)
 + forced edge cases (20 with REML tau2 = 0, 20 with k = 3, the 5 largest k).  Writes work/val_input.csv, runs
 03_validate_metafor.R, compares; writes results/validation_metafor.json and .csv."""
-import os, pickle, subprocess, json
+import os, pickle, shutil, subprocess, json
 from pathlib import Path
 import numpy as np, pandas as pd
 from pi_core import analyse
@@ -25,7 +25,8 @@ for j in ids:
     for y, se in zip(s["y"], s["se"]): rows.append((j, y, se))
 pd.DataFrame(rows, columns=["id", "yi", "sei"]).to_csv(W / "val_input.csv", index=False)
 env = dict(os.environ, RENV_CONFIG_SYNCHRONIZED_CHECK="FALSE")
-subprocess.run([r"C:\Program Files\R\R-4.6.0\bin\Rscript.exe", str(Path(__file__).with_name("03_validate_metafor.R")), str(W / "val_input.csv"), str(W / "val_metafor.csv")], check=True, env=env)
+RSCRIPT = os.environ.get("RSCRIPT") or shutil.which("Rscript") or "Rscript"  # R 4.6.0 was used
+subprocess.run([RSCRIPT, str(Path(__file__).with_name("03_validate_metafor.R")), str(W / "val_input.csv"), str(W / "val_metafor.csv")], check=True, env=env)
 M = pd.read_csv(W / "val_metafor.csv").set_index("id")
 rep = []
 for j in ids:

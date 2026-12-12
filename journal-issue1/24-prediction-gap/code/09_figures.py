@@ -12,12 +12,12 @@ S = pd.read_csv(R / "prevalence_strata.csv"); P = json.load(open(R / "prevalence
 fig, ax = plt.subplots(1, 2, figsize=(7.5, 3.4), sharey=True)
 for a, col, order, ttl in ((ax[0], "kbin", ["3", "4", "5-9", "10-19", ">=20"], "A. By number of studies (k)"), (ax[1], "i2bin", ["<25", "25-75", ">75"], "B. By heterogeneity (I$^2$, %)")):
     x = np.arange(len(order))
-    for j, (conv, colr, lab) in enumerate((("t(k-1)", C["blue"], "t$_{k-1}$ (Handbook 6.5)"), ("t(k-2)", C["orange"], "t$_{k-2}$ (Higgins 2009)"))):
+    for j, (conv, colr, lab) in enumerate((("t(k-1)", C["blue"], "PI t$_{k-1}$ (planned)"), ("t(k-2)", C["orange"], "PI t$_{k-2}$ (planned)"), ("normal", C["green"], "Normal CI and PI (post hoc)"))):
         d = S[(S.stratum == col) & (S.convention == conv)].set_index("level").loc[order]
-        a.bar(x + (j - .5) * .38, d.pct, .36, color=colr, label=lab, yerr=[d.pct - d.ci_lo, d.ci_hi - d.pct], error_kw=dict(lw=.8, capsize=2))
+        a.bar(x + (j - 1) * .27, d.pct, .25, color=colr, label=lab, yerr=[d.pct - d.ci_lo, d.ci_hi - d.pct], error_kw=dict(lw=.8, capsize=2))
     a.set_xticks(x); a.set_xticklabels(order); a.set_title(ttl, fontsize=9, loc="left"); a.set_ylim(0, 105)
-ax[0].set_ylabel("Significant analyses whose 95% PI\nincludes the null (%)"); ax[0].legend(frameon=False, fontsize=8, loc="lower right")
-fig.tight_layout(); fig.savefig(F / "figure1_pi_includes_null.png", dpi=300); plt.close(fig)
+ax[0].set_ylabel("Significant analyses whose 95% PI\nincludes the null (%)"); fig.legend(*ax[0].get_legend_handles_labels(), frameon=False, fontsize=8, loc="upper center", ncol=3)
+fig.tight_layout(rect=(0, 0, 1, .92)); fig.savefig(F / "figure1_pi_includes_null.png", dpi=300); plt.close(fig)
 # Fig 2
 O = pd.read_csv(R / "oos_strata.csv"); short = {"M1_REML_t(m-1)": "M1 REML\nt$_{m-1}$", "M2_REML_t(m-2)": "M2 REML\nt$_{m-2}$", "M3_REML_HKSJ_t(m-1)": "M3 REML\nHKSJ", "M4_DL_t(m-2)": "M4 DL\nt$_{m-2}$", "M5_DL_HKSJfloor_t(m-1)": "M5 DL\nHKSJ floor", "M6_conformal_LOO": "M6\nconformal"}
 fig, ax = plt.subplots(1, 2, figsize=(7.5, 3.4), gridspec_kw=dict(width_ratios=[1.3, 1]))

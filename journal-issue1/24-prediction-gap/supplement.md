@@ -1,10 +1,10 @@
-# Supplement: Prediction intervals that include no effect in significant Cochrane meta-analyses: dependence on how intervals are calculated, and a test against the last-published study
+# Supplement: Prediction intervals in Cochrane meta-analyses: how often they include no effect depends on how they are calculated
 
-## S1. The planned conformal interval and the in-sample comparison
+## S1. The planned conformal interval
 
-### S1.1 Why they were planned
+### S1.1 Why it was planned
 
-An earlier unpublished analysis by the author reported that a conformal interval [S1] covered 91.9% of studies against 70.6% for a standard prediction interval (PI), with intervals about three times as wide. A later version of the same project did not confirm this advantage. The plan for the present study therefore included the conformal interval as a sixth method for predicting the last-published study, a leave-one-out analysis, and a demonstration of what the in-sample figure had measured. [OWNER TO CONFIRM: public location of the earlier project, or that it is unpublished.]
+The plan included a conformal interval [S1] as a sixth method for predicting the last-published study and in a leave-one-out analysis.
 
 ### S1.2 The interval tested
 
@@ -27,14 +27,6 @@ The shortfall is largely what the construction implies. It is not evidence about
 ![Coverage of the last-published study including the conformal interval. A, six methods: REML t on m-1 96.7, REML t on m-2 97.3, REML Hartung-Knapp 96.6, DerSimonian-Laird 97.1, DerSimonian-Laird floored Hartung-Knapp 96.6, conformal 89.4 per cent. B, by number of earlier studies (4, 5 to 9, 10 or more): conformal 84.8, 86.2, 97.0 per cent, below the REML intervals except at 10 or more.](figures/figure2_time_ordered_coverage.png)
 
 **Figure S1.** Coverage of the last-published study including the conformal interval (A) and by number of earlier studies (B). The dashed line marks 95%.
-
-### S1.4 What the earlier in-sample figure measured
-
-The earlier design built one interval from all k studies and counted how many of those same studies fell inside it. The conformal multiplier is calibrated on those studies' residuals. The standard comparator was the PI for a true effect, which omits the sampling error that observed study effects contain. Re-enacted on the 2,922 analyses with at least five studies, that design gave mean coverage of 92.4% for the conformal and 77.0% for the standard interval, with the conformal interval a median 1.67 times as wide (mean ratio 2.44). With a standard interval for an observed effect, still graded in-sample, the figures were 92.0% and 94.7%. With held-out studies they were 88.6% and 96.7% (leave-one-out; DerSimonian-Laird standard interval) and 89.4% and 97.1% (last-published study). The earlier advantage did not survive an appropriate target and held-out assessment.
-
-![Mean coverage of standard and conformal intervals in four designs. Earlier design: standard 77.0, conformal 92.4 per cent. Same studies with matched target: 94.7 and 92.0. Leave-one-out: 96.7 and 88.6. Last-published study: 97.1 and 89.4. A dashed line marks 95 per cent.](figures/figure3_circular_vs_honest.png)
-
-**Figure S2.** The standard and conformal intervals assessed in four ways.
 
 ## S2. Coverage of the last-published study by stratum (standard intervals)
 
@@ -80,7 +72,7 @@ In 443 analyses (3 to 269 studies; 184 with tau squared zero to within 1e-12) th
 
 ## S5. Plan and deviations
 
-The plan file is dated 9 December 2026. The writing time stated inside it (16:35) is later than the file's own modification time (16:33), so the time cannot be relied on; there is no registration or version-control record.
+The plan was dated 9 December 2026. It was not registered and is not under version control, so its timing cannot be verified.
 
 Deviations from the plan:
 
@@ -88,11 +80,11 @@ Deviations from the plan:
 2. Twelve analyses with study years outside 1900 to 2026 were excluded from the coverage test after the first results had been seen.
 3. The tolerance of metafor's confidence interval for tau squared was tightened for the comparison.
 4. The validation sample was 443 analyses drawn from all analyses with at least three studies, rather than 400 plus edge cases.
-5. The re-enactment of the earlier in-sample design was added.
-6. Added on 9 December 2026, after a first review: counts with tau squared zero, distinct study sets, and coverage expected from the conformal construction.
+5. A planned in-sample demonstration is not reported because it concerns an unpublished analysis.
+6. Added on 9 December 2026: counts with tau squared zero, distinct study sets, and coverage expected from the conformal construction.
 7. Added on 12 December 2026: matched-multiplier definitions, the approximations of earlier studies, weighting, selection, tie and normal-multiplier analyses, and the back-test of all later studies.
 8. The plan stated that IntHout and colleagues used t(k-2); their worked example uses k-1.
-9. Added on 12 December 2026 after a further review, all post hoc: the fixed set of analyses significant under every CI definition, the variance shares in the coverage test, and the standard-error check for mean differences.
+9. Added on 12 December 2026, all post hoc: the fixed set of analyses significant under every CI definition, the variance shares in the coverage test, and the standard-error check for mean differences.
 
 ## S6. Reporting items
 

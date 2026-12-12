@@ -5,7 +5,7 @@ Nothing here is peer reviewed or accepted. All drafting and review so far was by
 "[OWNER TO CONFIRM]" marks facts only the owner can supply. Cochrane study-level data are never included.
 
 ## 24-prediction-gap
-- **Status:** REVISED 12 Dec after AI referee (major revision); not re-reviewed
-- **Done:** For binary outcomes the coverage test barely tests the prediction interval, because the held-out study own error makes up most of the variance (median 80.7%). One cited study was misreported and is corrected. Prior knowledge of the results is now stated.
-- **Open:** Re-review; a human re-analysis; Cochrane permission wording; owner facts; journal (JATS) build.
+- **Status:** REVISED 12 Dec; AI review: minor revision, integrity accept
+- **Done:** Table 3 now also shows matched multipliers: at three studies the share is 21.3%, not 79.3%. Do not quote 79.3% without that. Number check 221/221.
+- **Open:** Read the Al Amer and Lin correction; independent re-run; Cochrane permission wording; public archive; owner facts.
 

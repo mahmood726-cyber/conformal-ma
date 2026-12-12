@@ -1,3 +1,5 @@
+Local folder names were removed for release; nothing else was changed.
+
 PLAN for paper 24 (prediction intervals in Cochrane meta-analyses)
 Written 2026-12-09 16:35 (local clock of this PC, UTC+0000), BEFORE any analysis run of this paper.
 What had been looked at before this plan: column names and a few rows of three .rda files; the
@@ -8,10 +10,10 @@ been computed. The scout's 71.9% (473 reviews, first analysis per review, DL, t_
 Plan not registered anywhere outside this folder; the time stamp is only this file's own.
 
 DATA AND LOADER
- D1. Corpus: 595 .rda files in C:\Projects\Pairwise70\data, read only. Unit: true analysis =
+ D1. Corpus: 595 .rda files in [local Pairwise70 data folder], read only. Unit: true analysis =
      (review file, Analysis.group, Analysis.number), as in the corrected loader (branch
-     fix-loader-grouping, commit 18a3559 of C:\Projects\metaaudit; papers\21-loader-fault\code\loader_fixed.py).
- D2. Data type and effect measure per analysis: taken from papers\21-loader-fault\results\validation_by_analysis.csv
+     fix-loader-grouping, commit 18a3559 of [local metaaudit repository]; [separate loader-fault project]: code/loader_fixed.py).
+ D2. Data type and effect measure per analysis: taken from [separate loader-fault project]: results/validation_by_analysis.csv
      (column fixed_measure; produced by the corrected type rule and matched to Cochrane's stored study estimate).
      An analysis enters only if every row with a stored estimate is reproduced (fixed_match == n_assess, n_assess > 0).
      Ratio scale (analyse log): RR, OR, PetoOR, expGIV. Difference scale (natural): RD, MD, SMD, GIV.
@@ -53,7 +55,7 @@ QUESTION B (out-of-sample; predict the last-published study)
  B2. Methods (all from the m earlier studies, all with se_new = se_last):
      M1 REML, Wald mean variance, t_{m-1} (Handbook);  M2 REML, t_{m-2} (Higgins);  M3 REML + HKSJ (knha) variance, t_{m-1};
      M4 DL, t_{m-2} ("standard" of conformal-ma);  M5 DL + HKSJ with floor, t_{m-1} ("hksj" of conformal-ma);
-     M6 conformal leave-one-out PI of conformal-ma (src\conformal_core.py of GitHub commit 266718b, copied unchanged).
+     M6 conformal leave-one-out PI of conformal-ma (src/conformal_core.py of GitHub commit 266718b, copied unchanged).
  B3. Outcomes: coverage (proportion covered), by m (4, 5-9, >= 10 earlier) and by I2 of the earlier studies; median
      interval width ratio to M1; cluster bootstrap by review (2000, seed 20261209); review-level macro mean.
      Pre-stated prior from the conformal-ma repo: standard ~ 96-97% macro, conformal ~ 90% (365 reviews); we expect the

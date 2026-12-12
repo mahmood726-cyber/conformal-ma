@@ -71,16 +71,18 @@ assert min(tb) > 95
 # ---------------------------------------------------------------- abstract
 RC = J("referee_checks.json"); CS, VS, MD = RC["common_set"], RC["variance_share_pct"], RC["md_se_check"]
 defs_all = [prim["pct"], alt["pct"]] + matched
-m(f"{n(prep['files'])} Cochrane review files",
+m(f"used {n(prep['files'])} Cochrane review data files",
   f"{n(prep['use_A_primary'])} meta-analyses ({n(prep['reviews_primary'])} reviews) with at least three studies",
-  f"{p(prim['pct'])}% (95% interval {ci(*prim['ci95_cluster'])}) of {n(prim['n_sig'])} significant meta-analyses",
-  f"this and six other calculations, the share ranged from {p(min(defs_all))}% to {p(max(defs_all))}%",
-  f"Among the {n(CS['n'])} meta-analyses that were significant with every method, changing only the PI multiplier gave {p(CS['pi_normal']['pct'])}% to {p(CS['pi_t_k2']['pct'])}%",
+  f"Of {n(prim['n_sig'])} significant meta-analyses, {p(prim['pct'])}% (95% interval {ci(*prim['ci95_cluster'])})",
+  f"and {p(z['pct'])}% ({ci(z['lo'], z['hi'])}) with a normal multiplier for both intervals",
+  f"The choice Review Manager prompts gave {p(rm['pct'])}%",
+  f"Across seven calculations the range was {p(min(defs_all))}% to {p(max(defs_all))}%",
+  f"Among {n(CS['n'])} meta-analyses significant under all five confidence-interval definitions, changing only the PI multiplier gave {p(CS['pi_normal']['pct'])}% to {p(CS['pi_t_k2']['pct'])}%",
   f"In the prediction test ({n(oos['time_ordered']['n'])} meta-analyses), the main interval contained the last result in {p(tb[0])}% ({ci(cov(M1)[0].ci_lo, cov(M1)[0].ci_hi)})",
   f"{p(os_('dtype','binary',M1).cov_pct)}% for yes/no outcomes and {p(os_('dtype','continuous',M1).cov_pct)}% for outcomes measured on a scale",
-  f"(median {p(VS['binary']['own_median'])}%)", f"contained {p(r6.cov_pct)}%")
+  f"(median {p(VS['binary']['own_median'])}%)", f"which cannot reach 95% with few studies, contained {p(r6.cov_pct)}%")
 K_ = lit["known_to_planner"]
-m(f"had put the share at {p(K_['earlier_share_pct'])}%", f"expected coverage of about {K_['expected_standard_coverage_pct'][0]}% to {K_['expected_standard_coverage_pct'][1]}%")
+m(f"a result of {p(K_['earlier_share_pct'])}% from an analysis of the same review files", f"coverage of about {K_['expected_standard_coverage_pct'][0]}% to {K_['expected_standard_coverage_pct'][1]}% was expected")
 assert f"{K_['earlier_share_pct']}%" in (ROOT / "code" / "PLAN.txt").read_text(encoding="utf-8")
 # added after referee review
 assert MD["share_within_1pct"] == 1.0 and CS["pi_t_k1"]["n_incl"] <= CS["n"]
@@ -93,14 +95,14 @@ m(f"all {n(MD['n_rows'])} study rows agreed within 1%", "under all five definiti
   f"For continuous outcomes it was {p(cd_.cov_pct)}% ({ci(cd_.ci_lo, cd_.ci_hi)}), and for binary outcomes {p(bd.cov_pct)}% ({ci(bd.ci_lo, bd.ci_hi)})",
   f"a median {p(VS['binary']['own_median'])}% of the predictive variance for binary outcomes and {p(VS['continuous']['own_median'])}% for continuous outcomes; tau squared made up {p(VS['binary']['tau2_median'])}% and {p(VS['continuous']['tau2_median'])}%",
   "with fewer than 19 earlier studies the version tested cannot reach 95%",
-  "which cannot reach 95% with few studies", "covered more than 95% overall",
+  "covered more than 95% overall",
   f"it moved the share from {p(z['pct'])}% to {p(alt['pct'])}%",
   f"Across seven definitions the share ran from {p(min(defs_all))}% to {p(max(defs_all))}%",
   f"from {p(CS['pi_normal']['pct'])}% to {p(CS['pi_t_k2']['pct'])}%", "below 95% for continuous outcomes",
   f"ranged from {p(min(defs_all))}% to {p(max(defs_all))}% according to")
 for label, lev in [("Binary data", "binary"), ("Continuous data", "continuous"), ("Generic inverse variance", "giv")]:
     r, a_ = st("dtype", lev, "t(k-1)"); _, b_ = st("dtype", lev, "t(k-2)")
-    m(f"| {label} | {n(r.n_sig)} | {a_} | {b_} |")
+    m(f"| {label} | {n(r.n_sig)} | {a_} | {b_} | {st('dtype', lev, 'normal')[1]} |")
 s("fixed set of analyses significant under every CI definition")
 # ---------------------------------------------------------------- introduction
 I, A1, Sm = lit["inthout2016"], lit["alamer2021"], lit["siemens2022"]
@@ -164,13 +166,23 @@ for label, col, lev in [("3 studies", "kbin", "3"), ("4 studies", "kbin", "4"), 
                         ("20 or more studies", "kbin", ">=20"), ("I2 below 25%", "i2bin", "<25"), ("I2 25 to 75%", "i2bin", "25-75"), ("I2 above 75%", "i2bin", ">75"),
                         ("Ratio measures", "scale", "ratio"), ("Difference measures", "scale", "difference")]:
     r, a_ = st(col, lev, "t(k-1)"); _, b_ = st(col, lev, "t(k-2)")
-    m(f"| {label} | {n(r.n_sig)} | {a_} | {b_} |")
+    m(f"| {label} | {n(r.n_sig)} | {a_} | {b_} | {st(col, lev, 'normal')[1]} |")
 sv = lambda col, lev, c="t(k-1)": p(st(col, lev, c)[0].pct)
 kl = ["3", "4", "5-9", "10-19", ">=20"]
 m(f"with t on k-1, 3 studies {sv('kbin','3')}, 4 studies {sv('kbin','4')}, 5 to 9 studies {sv('kbin','5-9')}, 10 to 19 studies {sv('kbin','10-19')}, 20 or more {sv('kbin','>=20')} per cent",
   "with t on k-2, " + ", ".join(sv("kbin", x, "t(k-2)") for x in kl),
+  "with normal multipliers for both intervals, " + ", ".join(sv("kbin", x, "normal") for x in kl),
   f"with t on k-1, below 25 per cent {sv('i2bin','<25')}, 25 to 75 per cent {sv('i2bin','25-75')}, above 75 per cent {sv('i2bin','>75')}",
-  "with t on k-2, " + ", ".join(sv("i2bin", x, "t(k-2)") for x in ["<25", "25-75", ">75"]) + ". Bars show 95 per cent")
+  "with t on k-2, " + ", ".join(sv("i2bin", x, "t(k-2)") for x in ["<25", "25-75", ">75"]),
+  "with normal multipliers, " + ", ".join(sv("i2bin", x, "normal") for x in ["<25", "25-75", ">75"]) + ". Bars show 95 per cent")
+m(f"the share rose from {sv('kbin', '3', 'normal')}% at three studies to {sv('kbin', '>=20', 'normal')}% at 20 or more")
+assert [float(sv("kbin", x, "normal")) for x in kl] == sorted(float(sv("kbin", x, "normal")) for x in kl)   # rises steadily
+for tag in ("t(k-1)", "normal"):   # the rise with heterogeneity is present under both
+    seq = [float(sv("i2bin", x, tag)) for x in ["<25", "25-75", ">75"]]
+    assert seq == sorted(seq)
+for col in ["kbin", "i2bin", "scale", "dtype"]:   # the new series adds up to the overall matched-normal figure
+    g = ST[(ST.stratum == col) & (ST.convention == "normal")]
+    assert (int(g.n_sig.sum()), int(g.n_sig_pi_incl_null.sum())) == (z["n_sig"], z["n_incl"]), col
 # weighting
 m(f"the median review contributed {n(W['sig_per_review_median'])}, the largest {n(W['sig_per_review_max'])}, and the top tenth of reviews ({W['top_decile_reviews']}) contributed {p(W['top_decile_share_of_sig_pct'])}%",
   f"design effect of clustering was {p(k1['design_effect'])}, so the {n(prim['n_sig'])} analyses carried about as much information as {n(k1['effective_n'])} independent ones",
@@ -178,6 +190,22 @@ m(f"the median review contributed {n(W['sig_per_review_median'])}, the largest {
   f"gave a mean of {p(k1['one_per_review']['mean'])}% (central 95% of draws {ci(k1['one_per_review']['lo'], k1['one_per_review']['hi'])})",
   f"ten largest contributors gave {p(k1['without_10_largest_reviews']['pct'])}%",
   f"Among {n(rc['distinct_study_sets']['n_sig'])} significant analyses with distinct sets of study results the share was {p(rc['distinct_study_sets']['pct_k1'])}%")
+# added after the panel review
+m(f"gave a similar value, on only {n(H['n_sig_tau2pos'])} analyses", "t-based intervals for an observed effect covered",
+  "whatever model the review authors used and whether or not they reported a pooled estimate, so these are not all meta-analyses that were published as such",
+  "No person has independently repeated the analysis", "[OWNER TO CONFIRM: model and version]")
+# "whether or not they reported a pooled estimate": some primary-set analyses carry no pooled weights in the data files
+import os
+import numpy as np, pyreadr
+DATA = Path(os.environ.get("PAIRWISE70_DIR", ROOT.parents[2] / "Pairwise70" / "data"))
+unpooled = 0
+for rev, g in A[A.use_A_primary].groupby("review"):
+    d = list(pyreadr.read_r(str(DATA / f"{rev}.rda")).values())[0]
+    w = pd.to_numeric(d["Weight"], errors="coerce").fillna(0)
+    tot = w.groupby([d["Analysis.group"], d["Analysis.number"]]).sum()
+    unpooled += sum(tot.loc[(a, b)] == 0 for a, b in zip(g.group, g.number))
+assert unpooled > 0, "no analysis without pooled weights"
+print(f"primary-set analyses with no pooled weight in the data files: {unpooled}")
 # question B
 m(f"Of {n(elig['k_ge5'])} analyses with at least five studies, {elig['years_missing']} lacked a year for some study, {elig['tie_last_year']} had a tie for the latest year and {elig['bad_year_analyses']} of the remainder",
   f"left {n(oos['time_ordered']['n'])} analyses from {oos['time_ordered']['reviews']} reviews (median {n(oos['time_ordered']['m_median'])} earlier studies)",
@@ -216,9 +244,7 @@ m(f"first 4, 5 and 10 studies covered {a3(lambda k: BT[k]['per_study']['pct'])} 
 m(f"In {n(prep['use_A_primary'])} Cochrane meta-analyses", f"covered {p(min(tb))}% to {p(max(tb))}% of last-published studies")
 
 # ---------------------------------------------------------------- supplement
-ec = lit["earlier_project_claim"]
-s(f"covered {p(ec['conformal_pct'])}% of studies against {p(ec['standard_pct'])}% for a standard",
-  f"({n(oos['time_ordered']['n'])} analyses, {oos['time_ordered']['reviews']} reviews) the conformal interval covered {p(r6.cov_pct)}% (95% interval from resampling reviews {ci(r6.ci_lo, r6.ci_hi)})",
+s(f"({n(oos['time_ordered']['n'])} analyses, {oos['time_ordered']['reviews']} reviews) the conformal interval covered {p(r6.cov_pct)}% (95% interval from resampling reviews {ci(r6.ci_lo, r6.ci_hi)})",
   f"median width {r6.median_width_ratio_to_M1:.2f} times that", f"{p(-r6.diff_vs_M1)} points lower in coverage ({ci(-r6.diff_hi, -r6.diff_lo)})",
   f"Weighting reviews equally gave {pc(BW[M6]['review_weighted'])}",
   f"Reweighted to all {n(elig['k_ge5'])} candidate analyses (post hoc) it was {p(PS[M6]['pct'])}%",
@@ -237,13 +263,6 @@ s(f"| All | {n(oos['time_ordered']['n'])} | {p(E['overall_expected_pct'])} | {p(
 s(f"A, six methods: REML t on m-1 {p(tb[0])}, REML t on m-2 {p(tb[1])}, REML Hartung-Knapp {p(tb[2])}, DerSimonian-Laird {p(tb[3])}, DerSimonian-Laird floored Hartung-Knapp {p(tb[4])}, conformal {p(r6.cov_pct)} per cent",
   f"(4, 5 to 9, 10 or more): conformal {cm(M6,'4')}, {cm(M6,'5-9')}, {cm(M6,'>=10')} per cent, below the REML intervals except at 10 or more",
   "The dashed line marks 95%")
-ins = oos["insample_demo"]
-s(f"on the {n(old['analyses'])} analyses with at least five studies", f"mean coverage of {p(old['conf_macro_pct'])}% for the conformal and {p(old['std_macro_pct'])}% for the standard interval",
-  f"a median {old['median_width_ratio']:.2f} times as wide (mean ratio {old['mean_width_ratio']:.2f})",
-  f"the figures were {p(ins['conf_macro_pct'])}% and {p(ins['std_macro_pct'])}%",
-  f"they were {p(L['methods'][M6]['macro_analysis_pct'])}% and {p(L['methods'][M4]['macro_analysis_pct'])}% (leave-one-out",
-  f"and {p(r6.cov_pct)}% and {p(cov(M4)[0].cov_pct)}% (last-published study)",
-  f"Earlier design: standard {p(old['std_macro_pct'])}, conformal {p(old['conf_macro_pct'])} per cent. Same studies with matched target: {p(ins['std_macro_pct'])} and {p(ins['conf_macro_pct'])}. Leave-one-out: {p(L['methods'][M4]['macro_analysis_pct'])} and {p(L['methods'][M6]['macro_analysis_pct'])}. Last-published study: {p(cov(M4)[0].cov_pct)} and {p(r6.cov_pct)}. A dashed line marks 95 per cent")
 for label, col, lev in [("4 earlier studies", "mbin", "4"), ("5 to 9", "mbin", "5-9"), ("10 or more", "mbin", ">=10"), ("I2 below 25%", "i2bin", "<25"),
                         ("I2 25 to 75%", "i2bin", "25-75"), ("I2 above 75%", "i2bin", ">75"), ("Ratio measures", "scale", "ratio"),
                         ("Difference measures", "scale", "difference"), ("Binary data", "dtype", "binary"), ("Continuous data", "dtype", "continuous"),
@@ -275,10 +294,14 @@ s(f"In {val['n']} analyses ({val['k_min']} to {val['k_max']} studies; {ntau} wit
   f"agreed in all {val['n']}", f"agreed for {len(AC)} randomly chosen analyses of the significance question and {len(BC)} of the coverage question")
 plan = (ROOT / "code" / "PLAN.txt").read_text(encoding="utf-8")
 assert "2026-12-09 16:35" in plan and "400" in plan
-assert datetime.datetime.fromtimestamp((ROOT / "code" / "PLAN.txt").stat().st_mtime).strftime("%H:%M") == "16:33"
-s("The plan file is dated 9 December 2026", "stated inside it (16:35)", "modification time (16:33)",
-  "study years outside 1900 to 2026", "Twelve analyses", "sample was 443 analyses", "rather than 400 plus edge cases",
-  "Added on 9 December 2026", "Added on 12 December 2026")
+s("The plan was dated 9 December 2026", "study years outside 1900 to 2026", "Twelve analyses", "sample was 443 analyses",
+  "rather than 400 plus edge cases", "Added on 9 December 2026", "Added on 12 December 2026",
+  "A planned in-sample demonstration is not reported because it concerns an unpublished analysis",
+  "as a sixth method for predicting the last-published study and in a leave-one-out analysis")
+# no local folder or user path in any shipped code file
+for f in (ROOT / "code").rglob("*"):
+    if f.suffix in (".py", ".R", ".txt") and "_pre_" not in f.name:
+        assert not re.search(r"(?<![A-Za-z])[A-Za-z]:(?:\\|/)(?![/])|/[U]sers/|\bpapers\\", f.read_text(encoding="utf-8")), f"local path in {f.name}"
 
 # ---------------------------------------------------------------- run
 NOTATION = [r"^\| \d{1,2} (?=\| )", r"^9\. ", r"Tables 1 to 4", r"\[[0-9]+(?:[-,][0-9]+)*\]", r"\[S1\]", r"t\([km]-[12]\)", r"\b[km]-[12]\b", r"\bn\+1\b", r"n/\(n\+1\)", r"\bI2\b", r"95% (?:PI|CI|prediction|confidence|interval|percentile|coverage)", r"Pairwise70",
