@@ -1,0 +1,11 @@
+{
+ "files": 595,
+ "analyses": 21288,
+ "eligible_measure": 20237,
+ "use_A_all": 8955,
+ "use_A_primary": 5049,
+ "reviews_primary": 444,
+ "n_multi_subgroup": 2758,
+ "n_dup": 3151,
+ "not_matched_measure": 1051
+}

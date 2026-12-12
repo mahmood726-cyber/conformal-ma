@@ -1,0 +1,426 @@
+{
+ "10.1136/bmjopen-2015-010247": {
+  "title": "Plea for routinely presenting prediction intervals in meta-analysis",
+  "journal": "BMJ Open",
+  "year": 2016,
+  "volume": "6",
+  "issue": "7",
+  "pages": "e010247",
+  "authors": [
+   [
+    "IntHout",
+    "Joanna"
+   ],
+   [
+    "Ioannidis",
+    "John P A"
+   ],
+   [
+    "Rovers",
+    "Maroeska M"
+   ],
+   [
+    "Goeman",
+    "Jelle J"
+   ]
+  ],
+  "n_authors": 4
+ },
+ "10.1016/j.jclinepi.2011.09.012": {
+  "title": "Robust meta-analytic conclusions mandate the provision of prediction intervals in meta-analysis summaries",
+  "journal": "Journal of Clinical Epidemiology",
+  "year": 2012,
+  "volume": "65",
+  "issue": "5",
+  "pages": "503-510",
+  "authors": [
+   [
+    "Graham",
+    "Petra L."
+   ],
+   [
+    "Moran",
+    "John L."
+   ]
+  ],
+  "n_authors": 2
+ },
+ "10.1136/bmj.d549": {
+  "title": "Interpretation of random effects meta-analyses",
+  "journal": "BMJ",
+  "year": 2011,
+  "volume": "342",
+  "issue": "feb10 2",
+  "pages": "d549-d549",
+  "authors": [
+   [
+    "Riley",
+    "R. D."
+   ],
+   [
+    "Higgins",
+    "J. P. T."
+   ],
+   [
+    "Deeks",
+    "J. J."
+   ]
+  ],
+  "n_authors": 3
+ },
+ "10.1111/j.1467-985X.2008.00552.x": {
+  "title": "A Re-Evaluation of Random-Effects Meta-Analysis",
+  "journal": "Journal of the Royal Statistical Society Series A: Statistics in Society",
+  "year": 2008,
+  "volume": "172",
+  "issue": "1",
+  "pages": "137-159",
+  "authors": [
+   [
+    "Higgins",
+    "Julian P. T."
+   ],
+   [
+    "Thompson",
+    "Simon G."
+   ],
+   [
+    "Spiegelhalter",
+    "David J."
+   ]
+  ],
+  "n_authors": 3
+ },
+ "10.1002/sim.7140": {
+  "title": "Random effects meta‐analysis: Coverage performance of 95\n                    <i>%</i>\n                    confidence and prediction intervals following REML estimation",
+  "journal": "Statistics in Medicine",
+  "year": 2016,
+  "volume": "36",
+  "issue": "2",
+  "pages": "301-317",
+  "authors": [
+   [
+    "Partlett",
+    "Christopher"
+   ],
+   [
+    "Riley",
+    "Richard D."
+   ]
+  ],
+  "n_authors": 2
+ },
+ "10.1177/0962280218773520": {
+  "title": "Prediction intervals for random-effects meta-analysis: A confidence distribution approach",
+  "journal": "Statistical Methods in Medical Research",
+  "year": 2018,
+  "volume": "28",
+  "issue": "6",
+  "pages": "1689-1702",
+  "authors": [
+   [
+    "Nagashima",
+    "Kengo"
+   ],
+   [
+    "Noma",
+    "Hisashi"
+   ],
+   [
+    "Furukawa",
+    "Toshi A"
+   ]
+  ],
+  "n_authors": 3
+ },
+ "10.1002/jrsm.1319": {
+  "title": "Methods to calculate uncertainty in the estimated overall effect size from a random‐effects meta‐analysis",
+  "journal": "Research Synthesis Methods",
+  "year": 2018,
+  "volume": "10",
+  "issue": "1",
+  "pages": "23-43",
+  "authors": [
+   [
+    "Veroniki",
+    "Areti Angeliki"
+   ],
+   [
+    "Jackson",
+    "Dan"
+   ],
+   [
+    "Bender",
+    "Ralf"
+   ],
+   [
+    "Kuss",
+    "Oliver"
+   ],
+   [
+    "Langan",
+    "Dean"
+   ],
+   [
+    "Higgins",
+    "Julian P.T."
+   ]
+  ],
+  "n_authors": 8
+ },
+ "10.1002/jrsm.1678": {
+  "title": "Avoiding common mistakes in meta‐analysis: Understanding the distinct roles of\n                    <scp>\n                      <i>Q</i>\n                      ,\n                      <i>I</i>\n                    </scp>\n                    ‐squared, tau‐squared, and the prediction interval in reporting heterogeneity",
+  "journal": "Research Synthesis Methods",
+  "year": 2023,
+  "volume": "15",
+  "issue": "2",
+  "pages": "354-368",
+  "authors": [
+   [
+    "Borenstein",
+    "Michael"
+   ]
+  ],
+  "n_authors": 1
+ },
+ "10.1002/sim.2514": {
+  "title": "Confidence intervals for the amount of heterogeneity in meta‐analysis",
+  "journal": "Statistics in Medicine",
+  "year": 2006,
+  "volume": "26",
+  "issue": "1",
+  "pages": "37-52",
+  "authors": [
+   [
+    "Viechtbauer",
+    "Wolfgang"
+   ]
+  ],
+  "n_authors": 1
+ },
+ "10.18637/jss.v036.i03": {
+  "title": "Conducting Meta-Analyses in\n                    <i>R</i>\n                    with the\n                    <b>metafor</b>\n                    Package",
+  "journal": "Journal of Statistical Software",
+  "year": 2010,
+  "volume": "36",
+  "issue": "3",
+  "pages": null,
+  "authors": [
+   [
+    "Viechtbauer",
+    "Wolfgang"
+   ]
+  ],
+  "n_authors": 1
+ },
+ "10.1002/sim.791": {
+  "title": "On tests of the overall treatment effect in meta‐analysis with normally distributed responses",
+  "journal": "Statistics in Medicine",
+  "year": 2001,
+  "volume": "20",
+  "issue": "12",
+  "pages": "1771-1782",
+  "authors": [
+   [
+    "Hartung",
+    "Joachim"
+   ],
+   [
+    "Knapp",
+    "Guido"
+   ]
+  ],
+  "n_authors": 2
+ },
+ "10.1002/sim.1262": {
+  "title": "A simple confidence interval for meta‐analysis",
+  "journal": "Statistics in Medicine",
+  "year": 2002,
+  "volume": "21",
+  "issue": "21",
+  "pages": "3153-3159",
+  "authors": [
+   [
+    "Sidik",
+    "Kurex"
+   ],
+   [
+    "Jonkman",
+    "Jeffrey N."
+   ]
+  ],
+  "n_authors": 2
+ },
+ "10.1186/1471-2288-14-25": {
+  "title": "The Hartung-Knapp-Sidik-Jonkman method for random effects meta-analysis is straightforward and considerably outperforms the standard DerSimonian-Laird method",
+  "journal": "BMC Medical Research Methodology",
+  "year": 2014,
+  "volume": "14",
+  "issue": "1",
+  "pages": null,
+  "authors": [
+   [
+    "IntHout",
+    "Joanna"
+   ],
+   [
+    "Ioannidis",
+    "John PA"
+   ],
+   [
+    "Borm",
+    "George F"
+   ]
+  ],
+  "n_authors": 3
+ },
+ "10.1007/b106715": {
+  "title": "Algorithmic Learning in a Random World",
+  "journal": "",
+  "year": 2005,
+  "volume": null,
+  "issue": null,
+  "pages": null,
+  "authors": [],
+  "n_authors": 0
+ },
+ "10.1002/9781119536604.ch10": {
+  "title": "Analysing data and undertaking meta‐analyses",
+  "journal": "Cochrane Handbook for Systematic Reviews of Interventions",
+  "year": 2019,
+  "volume": null,
+  "issue": null,
+  "pages": "241-284",
+  "authors": [
+   [
+    "Deeks",
+    "Jonathan J"
+   ],
+   [
+    "Higgins",
+    "Julian PT"
+   ],
+   [
+    "Altman",
+    "Douglas G"
+   ],
+   [
+    null,
+    null
+   ]
+  ],
+  "n_authors": 4
+ },
+ "10.1136/ebmed-2017-110713": {
+  "title": "Guidelines for reporting meta-epidemiological methodology research",
+  "journal": "Evidence Based Medicine",
+  "year": 2017,
+  "volume": "22",
+  "issue": "4",
+  "pages": "139-142",
+  "authors": [
+   [
+    "Murad",
+    "Mohammad Hassan"
+   ],
+   [
+    "Wang",
+    "Zhen"
+   ]
+  ],
+  "n_authors": 2
+ },
+ "10.1016/S0140-6736(07)61602-X": {
+  "title": "The Strengthening the Reporting of Observational Studies in Epidemiology (STROBE) statement: guidelines for reporting observational studies",
+  "journal": "The Lancet",
+  "year": 2007,
+  "volume": "370",
+  "issue": "9596",
+  "pages": "1453-1457",
+  "authors": [
+   [
+    "von Elm",
+    "Erik"
+   ],
+   [
+    "Altman",
+    "Douglas G"
+   ],
+   [
+    "Egger",
+    "Matthias"
+   ],
+   [
+    "Pocock",
+    "Stuart J"
+   ],
+   [
+    "Gøtzsche",
+    "Peter C"
+   ],
+   [
+    "Vandenbroucke",
+    "Jan P"
+   ]
+  ],
+  "n_authors": 6
+ },
+ "10.1186/s12874-015-0091-1": {
+  "title": "Hartung-Knapp-Sidik-Jonkman approach and its modification for random-effects meta-analysis with few studies",
+  "journal": "BMC Medical Research Methodology",
+  "year": 2015,
+  "volume": "15",
+  "issue": "1",
+  "pages": null,
+  "authors": [
+   [
+    "Röver",
+    "Christian"
+   ],
+   [
+    "Knapp",
+    "Guido"
+   ],
+   [
+    "Friede",
+    "Tim"
+   ]
+  ],
+  "n_authors": 3
+ },
+ "10.1002/jrsm.1316": {
+  "title": "A comparison of heterogeneity variance estimators in simulated random‐effects meta‐analyses",
+  "journal": "Research Synthesis Methods",
+  "year": 2018,
+  "volume": "10",
+  "issue": "1",
+  "pages": "83-98",
+  "authors": [
+   [
+    "Langan",
+    "Dean"
+   ],
+   [
+    "Higgins",
+    "Julian P.T."
+   ],
+   [
+    "Jackson",
+    "Dan"
+   ],
+   [
+    "Bowden",
+    "Jack"
+   ],
+   [
+    "Veroniki",
+    "Areti Angeliki"
+   ],
+   [
+    "Kontopantelis",
+    "Evangelos"
+   ]
+  ],
+  "n_authors": 8
+ }
+}
