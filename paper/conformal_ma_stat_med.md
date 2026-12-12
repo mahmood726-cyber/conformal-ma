@@ -1,5 +1,7 @@
 # Conformal Prediction Sets for Meta-Analysis: Distribution-Free Alternatives to the Random-Effects Prediction Interval
 
+> **Correction (12 December 2026).** The result below (conformal about 92% coverage against about 70% for the standard interval) is wrong: it graded each interval on the same studies used to build it. Evaluated out-of-sample on 365 reviews, mean coverage was 96.8% for the standard interval and 90.3% for conformal, so conformal shows no advantage. The text below is kept as first written. See `README.md`.
+
 ## Authors
 
 Mahmood Ahmad^1
