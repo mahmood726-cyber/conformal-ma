@@ -1,4 +1,5 @@
 {
+  "correction": "Correction (12 December 2026): the 92.1% vs 70.5% comparison graded intervals on the studies used to build them. Out-of-sample on 365 reviews mean coverage was 96.8% (standard) and 90.3% (conformal), so conformal shows no advantage. Text below is kept as first written.",
   "title": "Conformal Prediction Intervals for Meta-Analysis: Distribution-Free Coverage Across 307 Cochrane Reviews",
   "slug": "conformal-prediction-meta-analysis",
   "author": "Mahmood Ahmad",
