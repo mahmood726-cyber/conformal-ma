@@ -73,16 +73,31 @@ RC = J("referee_checks.json"); CS, VS, MD = RC["common_set"], RC["variance_share
 defs_all = [prim["pct"], alt["pct"]] + matched
 m(f"used {n(prep['files'])} Cochrane review data files",
   f"{n(prep['use_A_primary'])} meta-analyses ({n(prep['reviews_primary'])} reviews) with at least three studies",
-  f"Of {n(prim['n_sig'])} significant meta-analyses, {p(prim['pct'])}% (95% interval {ci(*prim['ci95_cluster'])})",
-  f"and {p(z['pct'])}% ({ci(z['lo'], z['hi'])}) with a normal multiplier for both intervals",
-  f"The choice Review Manager prompts gave {p(rm['pct'])}%",
-  f"Across seven calculations the range was {p(min(defs_all))}% to {p(max(defs_all))}%",
-  f"Among {n(CS['n'])} meta-analyses significant under all five confidence-interval definitions, changing only the PI multiplier gave {p(CS['pi_normal']['pct'])}% to {p(CS['pi_t_k2']['pct'])}%",
-  f"In the prediction test ({n(oos['time_ordered']['n'])} meta-analyses), the main interval contained the last result in {p(tb[0])}% ({ci(cov(M1)[0].ci_lo, cov(M1)[0].ci_hi)})",
-  f"{p(os_('dtype','binary',M1).cov_pct)}% for yes/no outcomes and {p(os_('dtype','continuous',M1).cov_pct)}% for outcomes measured on a scale",
-  f"(median {p(VS['binary']['own_median'])}%)", f"which cannot reach 95% with few studies, contained {p(r6.cov_pct)}%")
+  f"against {p(prim['pct'])}% ({ci(*prim['ci95_cluster'])}) of {n(prim['n_sig'])} significant meta-analyses under the planned definition",
+  f"With a normal multiplier for both intervals it was {p(z['pct'])}% (95% interval {ci(z['lo'], z['hi'])}; post hoc)",
+  f"About half of {n(rm['n_sig'])} significant meta-analyses ({p(rm['pct'])}%; 95% interval {ci(rm['lo'], rm['hi'])}) had a PI including no effect",
+  f"In the prediction test ({n(oos['time_ordered']['n'])} meta-analyses), the main interval contained the last-published result in {p(tb[0])}% ({ci(cov(M1)[0].ci_lo, cov(M1)[0].ci_hi)}) of cases")
+assert 45 < rm["pct"] < 55   # "about half" in the abstract
 K_ = lit["known_to_planner"]
-m(f"a result of {p(K_['earlier_share_pct'])}% from an analysis of the same review files", f"coverage of about {K_['expected_standard_coverage_pct'][0]}% to {K_['expected_standard_coverage_pct'][1]}% was expected")
+EL = K_["earlier_loo"]; elf = ROOT / "work" / "cma" / "data" / "output" / "conformal_loo_summary.json"
+if elf.exists():   # the earlier repository copy is not part of the deposit
+    w = json.loads(elf.read_text(encoding="utf-8")); mm = w["loo_coverage_macro_mean"]
+    assert (w["n_reviews"], round(100 * mm["standard"], 1), round(100 * mm["conformal"], 1)) == (EL["reviews"], EL["standard_macro_pct"], EL["conformal_macro_pct"])
+s(f"had given a share of {p(K_['earlier_share_pct'])}%",
+  f"leave-one-out coverage (mean over {EL['reviews']} reviews) of {p(EL['standard_macro_pct'])}% for standard intervals and {p(EL['conformal_macro_pct'])}% for the conformal interval, below the nominal 95%")
+s(f"mean leave-one-out coverage over {EL['reviews']} reviews, {p(EL['conformal_macro_pct'])}%")
+# plan timing: the stated time against file stamps (recorded in results/plan_file_stamps.json)
+PS_ = J("plan_file_stamps.json")
+assert [PS_[f][11:16] for f in ("code/PLAN_pre_panel.txt", "results/01_prepare_summary.json", "results/fits.csv")] == ["16:33", "16:34", "16:36"]
+s("written at 16:35 (UTC)", "stamped 16:33", "with no shares or coverage) 16:34", "first model fits 16:36")
+# worked example in Implications (hypothetical inputs, computed here)
+import math
+ey, ese, et2, ek = -0.35, 0.10, 0.02, 6
+sd = math.sqrt(et2 + ese ** 2); lim = lambda h: f"{ey - h:.2f} to {ey + h:.2f}"
+from scipy.stats import t as tdist
+ew, ez, et = lim(1.959964 * ese), lim(1.959964 * sd), lim(float(tdist.ppf(0.975, ek - 1)) * sd)
+m(f"a log risk ratio of {ey:.2f} with standard error {ese:.2f}, tau squared of {et2:.2f} and six studies. The Wald 95% CI is {ew}. With a normal multiplier the PI is {ez} and excludes no effect; with t(k-1) it is {et} and includes it",
+  f"six studies; REML tau squared {et2:.2f}; Wald 95% CI {ew}; 95% PI {et}")
 assert f"{K_['earlier_share_pct']}%" in (ROOT / "code" / "PLAN.txt").read_text(encoding="utf-8")
 # added after referee review
 assert MD["share_within_1pct"] == 1.0 and CS["pi_t_k1"]["n_incl"] <= CS["n"]
@@ -99,11 +114,54 @@ m(f"all {n(MD['n_rows'])} study rows agreed within 1%", "under all five definiti
   f"it moved the share from {p(z['pct'])}% to {p(alt['pct'])}%",
   f"Across seven definitions the share ran from {p(min(defs_all))}% to {p(max(defs_all))}%",
   f"from {p(CS['pi_normal']['pct'])}% to {p(CS['pi_t_k2']['pct'])}%", "below 95% for continuous outcomes",
-  f"ranged from {p(min(defs_all))}% to {p(max(defs_all))}% according to")
+  f"across seven definitions the share ranged from {p(min(defs_all))}% to {p(max(defs_all))}%")
 for label, lev in [("Binary data", "binary"), ("Continuous data", "continuous"), ("Generic inverse variance", "giv")]:
     r, a_ = st("dtype", lev, "t(k-1)"); _, b_ = st("dtype", lev, "t(k-2)")
     m(f"| {label} | {n(r.n_sig)} | {a_} | {b_} | {st('dtype', lev, 'normal')[1]} |")
 s("fixed set of analyses significant under every CI definition")
+# ---------------------------------------------------------------- added after the 17 December review
+FC = J("fresh_checks.json"); NH, BP, OV = FC["no_heterogeneity"], FC["by_published_model"], FC["overlap"]
+inp = pd.read_csv(ROOT / "code" / "input_published_model.csv")
+n15, r15 = int(inp.eligible15.sum()), inp[inp.eligible15].review.str.extract(r"^(CD\d+)")[0].nunique()
+assert OV["companion"] == n15
+f5 = V["V5_REML_HKSJ_floored_t(k-1)"]
+m(f"The study-level data are the {n(prep['files'])} review data files ({A.cd.nunique()} distinct Cochrane review numbers) of Pairwise70, an R data package (version 2.0.0, public commit c9115b3, https://github.com/mahmood726-cyber/Pairwise70).",
+  # public README at commit c9115b3, read 17 December 2026 (not computed here)
+  f"it counts 501 unique datasets and notes that the data folder holds {n(prep['files'])} files. All {n(prep['files'])} files were read here",
+  f"The {n(prep['files'])} review data files that hold them are in the public Pairwise70 repository (https://github.com/mahmood726-cyber/Pairwise70, commit c9115b3)",
+  f"uses the same {n(prep['files'])} files",
+  "study weights summing to 99% to 101%",
+  f"for {n(prep['use_A_primary'] - BP['overall_estimate']['analyses'])} of the {n(prep['use_A_primary'])} the review showed no overall estimate")
+s(f"{n(n15)} meta-analyses in {r15} Cochrane reviews and simulations", f"it uses the same {n(prep['files'])} files",
+  f"Its set differs: {n(n15)} analyses with at least two studies",
+  f"Of the {n(OV['primary'])} analyses here, {n(OV['primary_in_companion'])} are also in that set",
+  f"({n(f5['n_sig'])} significant, against {n(V['V4_REML_HKSJ_knha_t(k-1)']['n_sig'])} unfloored in Table 1)",
+  "checked on 17 December 2026", "Added on 22 December 2026 after a further review")
+assert (n15, r15) == (9363, 534)
+ov, ro, rb = BP["overall_estimate"], BP["weights_random_only"], BP["weights_random_or_both"]
+m(f"Among the {n(ov['analyses'])} primary analyses for which the review showed an overall estimate, they were {p(ov['planned']['pct'])}% under the planned definition, {p(ov['normal']['pct'])}% with matched normal multipliers and {p(ov['revman']['pct'])}% with the Review Manager choice",
+  f"the matched normal share was {p(ro['normal']['pct'])}%", f"alone or together with a common-effect one, it was {p(rb['normal']['pct'])}%")
+h = lambda k: f"{p(NH[k]['pct'])}% ({ci(NH[k]['lo'], NH[k]['hi'])})"
+m(f"covered {h('all')} of last-published studies: {h('binary')} for binary and {h('continuous')} for continuous outcomes",
+  "differ by less than 1 point",
+  f"With the matched definitions that Review Manager uses, about half did: {p(rm['pct'])}% with its prompted choice and {p(z['pct'])}% with normal multipliers",
+  f"The planned primary definition gave {p(prim['pct'])}%",
+  f"matched definitions Review Manager uses ({p(rm['pct'])}% and {p(z['pct'])}%, post hoc), against {p(prim['pct'])}% under the planned definition")
+assert max(tb) - min(tb) < 1
+m(f"so even {p(tb[0])}% coverage")
+# ---------------------------------------------------------------- added 22 December 2026 (fresh review F2, F5)
+SP = J("sparse_check.json"); nz, sz, allb = SP["no_zero_cell_any_study"], SP["some_zero_cell"], SP["all_binary"]
+assert nz["n"] == SP["n_without_zero_cell"] and sz["n"] == SP["n_with_any_zero_cell"] and allb["n"] == SP["binary_in_sample"]
+assert abs(allb["pct"] - bd.cov_pct) < 0.05 and abs(allb["own_variance_share_median_pct"] - VS["binary"]["own_median"]) < 0.05   # reproduces the main figures
+assert nz["pct"] > 95 and nz["own_variance_share_median_pct"] > 50   # the sentence "zero cells do not account for" depends on this
+from scipy.stats import t as _t
+kb3 = st("kbin", "3", "t(k-2)")[0]
+m(f"we restricted the {n(allb['n'])} binary analyses to the {n(nz['n'])} in which no study had a zero cell (post hoc)",
+  f"Coverage with t(m-1) was {p(nz['pct'])}% ({ci(nz['lo'], nz['hi'])}) and the held-out study's squared standard error made up a median {p(nz['own_variance_share_median_pct'])}% of the predictive variance, against {p(allb['pct'])}% and {p(allb['own_variance_share_median_pct'])}% in all binary analyses",
+  f"in the {n(sz['n'])} analyses with a zero cell they were {p(sz['pct'])}% ({ci(sz['lo'], sz['hi'])}) and {p(sz['own_variance_share_median_pct'])}%",
+  f"the t(k-2) share of {p(kb3.pct)}% at three studies uses a t multiplier with one degree of freedom ({_t.ppf(0.975, 1):.1f})")
+assert abs(NH["all"]["pct"] - 82.2) < 0.05 and abs(NH["binary"]["pct"] - 89.4) < 0.05 and abs(NH["continuous"]["pct"] - 71.2) < 0.05
+s("Added on 17 December 2026", "code/17_sparse_check.py")
 # ---------------------------------------------------------------- introduction
 I, A1, Sm = lit["inthout2016"], lit["alamer2021"], lit["siemens2022"]
 assert round(100 * I["n_incl"] / I["n_sig_i2pos"], 1) == I["pct_pi_null"] and round(100 * Sm["n_pi_null"] / Sm["n"], 1) == Sm["pct_pi_null"]
@@ -117,7 +175,7 @@ m(f"published in {I['years'][0]} to {I['years'][1]} and reported that {p(I['pct_
   "a correction to that article was published in 2026")
 # ---------------------------------------------------------------- methods
 assert ph["resamples"] == 2000 and elig["bad_year_analyses"] == 12 and val["n"] == 443
-m(f"We used {n(prep['files'])} Cochrane review data files", f"({n(prep['analyses'])} analyses)",
+m(f"({n(prep['analyses'])} analyses)",
   f"In a check on {n(misc['n_rows'])} study rows", f"{p(100 * misc['share_within_1pct'])}% of these standard errors were within 1% of values",
   f"from {n(ph['resamples'])} resamples of whole reviews", f"drew one analysis per review at random {n(k1['one_per_review']['draws'])} times",
   f"all {n(elig['k_ge5'])} analyses with at least five studies", "removed the ten reviews with most significant analyses",
@@ -193,17 +251,21 @@ m(f"the median review contributed {n(W['sig_per_review_median'])}, the largest {
 # added after the panel review
 m(f"gave a similar value, on only {n(H['n_sig_tau2pos'])} analyses", "t-based intervals for an observed effect covered",
   "whatever model the review authors used and whether or not they reported a pooled estimate, so these are not all meta-analyses that were published as such",
-  "No person has independently repeated the analysis", "[OWNER TO CONFIRM: model and version]")
+  "No person has independently repeated the analysis", "[OWNER TO CONFIRM: model and version;")
 # "whether or not they reported a pooled estimate": some primary-set analyses carry no pooled weights in the data files
 import os
-import numpy as np, pyreadr
 DATA = Path(os.environ.get("PAIRWISE70_DIR", ROOT.parents[2] / "Pairwise70" / "data"))
-unpooled = 0
-for rev, g in A[A.use_A_primary].groupby("review"):
-    d = list(pyreadr.read_r(str(DATA / f"{rev}.rda")).values())[0]
-    w = pd.to_numeric(d["Weight"], errors="coerce").fillna(0)
-    tot = w.groupby([d["Analysis.group"], d["Analysis.number"]]).sum()
-    unpooled += sum(tot.loc[(a, b)] == 0 for a, b in zip(g.group, g.number))
+try:
+    import pyreadr
+    unpooled = 0
+    for rev, g in A[A.use_A_primary].groupby("review"):
+        d = list(pyreadr.read_r(str(DATA / f"{rev}.rda")).values())[0]
+        w = pd.to_numeric(d["Weight"], errors="coerce").fillna(0)
+        tot = w.groupby([d["Analysis.group"], d["Analysis.number"]]).sum()
+        unpooled += sum(tot.loc[(a, b)] == 0 for a, b in zip(g.group, g.number))
+except ImportError:   # raw files cannot be read here: use the shipped per-analysis weight sums
+    print("pyreadr not available: pooled-weight check uses code/input_published_model.csv")
+    unpooled = FC["no_pooled_weight"]
 assert unpooled > 0, "no analysis without pooled weights"
 print(f"primary-set analyses with no pooled weight in the data files: {unpooled}")
 # question B
@@ -303,10 +365,73 @@ for f in (ROOT / "code").rglob("*"):
     if f.suffix in (".py", ".R", ".txt") and "_pre_" not in f.name:
         assert not re.search(r"(?<![A-Za-z])[A-Za-z]:(?:\\|/)(?![/])|/[U]sers/|\bpapers\\", f.read_text(encoding="utf-8")), f"local path in {f.name}"
 
+# ---------------------------------------------------------------- added 23 December 2026 (fresh review F2 to F7)
+SC, SPC = J("simulated_coverage.json"), J("scale_pooled_checks.json")
+F4, F5, F6 = SPC["F4"], SPC["F5"], SPC["F6"]; G = F6["shares_by_subset"]; fc = BP["all"]
+# F7 wording and abstract additions
+m("The share depended on the definition: under the matched definitions that Review Manager uses it was about half (post hoc; Table 1), and under the planned primary definition",
+  f"A planned exclusion of analyses with several subgroups was not applied to every file; without the {n(F6['primary_with_gt1_label'])} analyses affected (post hoc), the matched shares were {p(G['label_count_le1']['normal']['pct'])}% and {p(G['label_count_le1']['revman']['pct'])}%.")
+sim1 = SC["all"][M1]
+m(f"close to the {p(sim1['simulated_pct'])}% expected if the fitted model were true (post hoc simulation)")
+assert 45 < G["label_count_le1"]["normal"]["pct"] < 50 and G["label_count_le1"]["revman"]["pct"] < 45
+# F4: effect-scale checks
+RDz = F4["RD"]; RDn = F4["RD_no_zero_cell"]; SM = F4["SMD"]
+assert SM["share_within_1pct"] == 1.0 and RDn["share_within_1pct"] == 1.0 and RDz["share_within_1pct"] * RDz["n_rows"] == RDn["n_rows"]
+gv = F4["giv_primary"]
+m(f"for standardised mean differences all {n(SM['n_rows'])} study rows agreed within 1% with the standard error computed from the group sizes. For risk differences, all {n(RDn['n_rows'])} study rows without a zero cell agreed; the {n(RDz['n_rows'] - RDn['n_rows'])} rows with a zero cell did not",
+  f"Generic inverse variance analyses ({n(gv)} of the {n(F4['primary'])}, of which {n(F4['giv_primary_significant'])} of the {n(F4['primary_significant'])} significant analyses)")
+s(f"all {n(SM['n_rows'])} standardised-mean-difference rows agreed within 1% with the Hedges g variance; {n(RDn['n_rows'])} of {n(RDn['n_rows'])} risk-difference rows without a zero cell agreed and 0 of {n(RDz['n_rows'] - RDn['n_rows'])} with a zero cell did ({n(RDz['n_infinite'])} of these have a computed standard error of zero")
+assert F4["primary_by_measure"]["GIV"] + F4["primary_by_measure"]["expGIV"] == gv
+# F6: subgroup labels
+pr, nsn = SPC["primary_reviews"], SPC["primary_review_files_without_subgroup_number_column"]
+assert F6["primary_n_subgroups_flag_gt1"] == 0 and pr == prep["reviews_primary"]
+le, gt, al = G["label_count_le1"], G["label_count_gt1"], G["all_primary"]
+assert le["analyses"] + gt["analyses"] == al["analyses"] == prep["use_A_primary"]
+m(f"absent from the files of {n(nsn)} of the {n(pr)} reviews in the set, so {n(F6['primary_with_gt1_label'])} of the {n(prep['use_A_primary'])} analyses carry more than one subgroup label",
+  f"(1,534 of 5,049 remain; Results)".replace("1,534", n(F6["primary_with_gt1_label"])).replace("5,049", n(prep["use_A_primary"])),
+  f"A cross-check of the {n(F6['no_overall_estimate'])} analyses with no overall estimate and the {n(F6['no_pooled_weight'])} with no stored pooled weight",
+  f"All {n(F6['no_overall_multiple_of_100'])} analyses with no overall estimate whose weights add to a multiple of 100, and {n(F6['no_weight_with_gt1_label'])} of the {n(F6['no_pooled_weight'])} without weights, have more than one label",
+  f"More generally, {n(F6['primary_with_gt1_label'])} of the {n(prep['use_A_primary'])} primary analyses ({p(100 * F6['primary_with_gt1_label'] / prep['use_A_primary'])}%) have more than one subgroup label",
+  f"Without them ({n(le['analyses'])} analyses) the share of significant analyses with a PI including the null was {p(le['planned']['pct'])}% ({ci(le['planned']['lo'], le['planned']['hi'])}) under the planned definition, {p(le['normal']['pct'])}% ({ci(le['normal']['lo'], le['normal']['hi'])}) with matched normal multipliers and {p(le['revman']['pct'])}% ({ci(le['revman']['lo'], le['revman']['hi'])}) with the Review Manager choice; in the {n(gt['analyses'])} it was {p(gt['planned']['pct'])}%, {p(gt['normal']['pct'])}% and {p(gt['revman']['pct'])}%",
+  "the matched shares are about 4 to 5 points lower",
+  f"The {n(F6['no_pooled_weight'])} analyses without weights held {n(G['no_pooled_weight']['normal']['n_sig'])} significant analyses, {n(G['no_pooled_weight']['normal']['n_incl'])} of them with a PI including the null under normal multipliers")
+assert F6["no_overall_with_gt1_label"] == F6["no_overall_multiple_of_100"] + F6["no_weight_with_gt1_label"] and F6["no_overall_with_le1_label"] == 0
+assert 4 <= al["normal"]["pct"] - le["normal"]["pct"] <= 5.3 and 4 <= al["revman"]["pct"] - le["revman"]["pct"] <= 5.3
+assert F6["no_overall_estimate"] == BP["no_overall_estimate"]["analyses"] and F6["no_pooled_weight"] == FC["no_pooled_weight"]
+s(f"of the {n(prep['use_A_primary'])} primary analyses, {n(F6['primary_with_gt1_label'])} have more than one raw subgroup label", f"absent from the files of {n(nsn)} of the {n(pr)} reviews in the primary set",
+  f"so {n(F6['primary_with_gt1_label'])} of the {n(prep['use_A_primary'])} primary analyses were pooled across subgroup labels")
+# F5: zero-event exclusion
+z5 = F5["zero_event_excluded"]; b5 = F5["baseline"]
+assert (z5["n_sig"], z5["n_incl"]) == (b5["n_sig"], b5["n_incl"]) == (a2["n_sig"], a2["n_incl"]) and F5["status_changed_sig"] == 0 and F5["status_changed_incl"] == 0
+assert F5["zero_zero_analyses_by_measure"] == {"RD": 48, "PetoOR": 4} and sum(F5["zero_zero_analyses_by_measure"].values()) == F5["binary_with_zero_zero_study"]
+m(f"only {F5['binary_with_zero_zero_study']} of the {n(F5['analyses'])} analyses did ({F5['zero_zero_analyses_by_measure']['RD']} risk difference and {F5['zero_zero_analyses_by_measure']['PetoOR']} Peto odds ratio), leaving {n(z5['n_incl'])} of {n(z5['n_sig'])} ({p(z5['pct'])}%) unchanged")
+# F2: two intervals for the same share
+nrm, plc = fc["normal"], fc["planned"]
+assert abs(nrm["n_incl"] - z["n_incl"]) == 0
+m(f"Table 1 gives {ci(z['lo'], z['hi'])} and the repeat in the published-model analysis gave {ci(nrm['lo'], nrm['hi'])} (the planned share, {ci(*prim['ci95_cluster'])} in Table 1, gave {ci(plc['lo'], plc['hi'])})")
+s(f"46.7 to 56.3 in Table 1 and 46.8 to 56.1 in the published-model analysis")
+assert ci(z["lo"], z["hi"]) == "46.7 to 56.3" and ci(nrm["lo"], nrm["hi"]) == "46.8 to 56.1"
+# F3: simulated benchmark
+assert SC["analyses"] == oos["time_ordered"]["n"] == 1948 and SC["replicates_per_analysis"] == 200
+sims = [SC["all"][k]["simulated_pct"] for k in M[:5]]; dfs = [SC["all"][k]["diff_pts"] for k in M[:5]]
+assert all(SC["all"][k]["diff_lo"] < 0 < SC["all"][k]["diff_hi"] for k in M[:5]) and all(abs(SC["all"][k]["observed_pct"] - cov(k)[0].cov_pct) < 1e-9 for k in M[:5])
+sb, sc = SC["binary"][M1], SC["continuous"][M1]
+assert sb["diff_lo"] > 0 and sc["diff_lo"] < 0 < sc["diff_hi"]
+d_ = lambda x: f"{x:.1f}"
+m(f"we simulated each of the {n(SC['analyses'])} analyses from its own fitted model", f"In each of {SC['replicates_per_analysis']} replicates",
+  f"the five planned intervals would be expected to cover {p(min(sims))}% to {p(max(sims))}% of last-published studies (post hoc). For REML with t(m-1) the expected coverage was {p(sim1['simulated_pct'])}% ({ci(sim1['simulated_lo'], sim1['simulated_hi'])}) against {p(sim1['observed_pct'])}% observed, a difference of {d_(sim1['diff_pts'])} points ({d_(sim1['diff_lo'])} to {d_(sim1['diff_hi'])}), and the observed minus expected difference for the other four intervals lay between {d_(min(dfs[1:]))} and {d_(max(dfs[1:]))} points",
+  f"coverage was {p(sb['observed_pct'])}% against {p(sb['simulated_pct'])}% expected (difference {d_(sb['diff_pts'])} points; {d_(sb['diff_lo'])} to {d_(sb['diff_hi'])}), and for continuous outcomes {p(sc['observed_pct'])}% against {p(sc['simulated_pct'])}% expected (difference {d_(sc['diff_pts'])} points; {d_(sc['diff_lo'])} to {d_(sc['diff_hi'])})",
+  f"(simulated {p(sim1['simulated_pct'])}% for REML with t(m-1)), and the continuous shortfall against {p(sc['simulated_pct'])}% expected was {d_(sc['diff_pts'])} points ({d_(sc['diff_lo'])} to {d_(sc['diff_hi'])})")
+s(f"binary {p(sb['simulated_pct'])}% expected against {p(sb['observed_pct'])}% observed, continuous {p(sc['simulated_pct'])}% expected against {p(sc['observed_pct'])}% observed", f"draws {SC['replicates_per_analysis']} replicates per analysis with seed {SC['seed']}")
+m(f"for the matched normal share in all {n(prep['use_A_primary'])} analyses, Table 1", "Coverage above 95% is therefore", "The excess over 95% is what", f"and the {n(prep['files'])} files are of uncertain representativeness")
+s(f"all {n(prep['use_A_primary'])} analyses: 46.7")
+m(f"{p(100 * (elig['years_missing'] + elig['tie_last_year'] + elig['bad_year_analyses'] ) / elig['k_ge5'])}% of the {n(elig['k_ge5'])} eligible analyses were dropped for missing years, ties or impossible years")
+s("Added on 23 December 2026", "Found on 23 December 2026", "Post hoc checks added on 23 December 2026", "code/18_simulated_coverage.py, code/19_scale_pooled_checks.py", "results/simulated_coverage.json, results/scale_pooled_checks.json")
+
 # ---------------------------------------------------------------- run
 NOTATION = [r"^\| \d{1,2} (?=\| )", r"^9\. ", r"Tables 1 to 4", r"\[[0-9]+(?:[-,][0-9]+)*\]", r"\[S1\]", r"t\([km]-[12]\)", r"\b[km]-[12]\b", r"\bn\+1\b", r"n/\(n\+1\)", r"\bI2\b", r"95% (?:PI|CI|prediction|confidence|interval|percentile|coverage)", r"Pairwise70",
             r"\b(?:Table|Tables|Figure) S?[0-9](?: and [0-9])?", r"\bsections? S[0-9]", r"^#{2,3} S[0-9](?:\.[0-9])?", r"\*\*Figure S?[0-9]\.\*\*",
-            r"\bS[1-6]\b", r"^\d\. ", r"figures/figure[0-9a-z_]+\.png", r"^S1\. "]
+            r"\bS[1-6]\b", r"10\.10\.4\.[34]", r"Tables 1 to 3", r"equation 1", r"^\d{1,2}\. ", r"figures/figure[0-9a-z_]+\.png", r"^S1\. "]
 fails, npass, uncovered = [], 0, []
 for doc, claims in C.items():
     text = (ROOT / doc).read_text(encoding="utf-8")
@@ -370,3 +495,4 @@ for u in uncovered:
 print(f"claims and checks passed: {npass}; failed: {len(fails)}; numbers not covered by any check: {len(uncovered)}; references checked: {nref}; abstract words: {words}")
 json.dump(dict(passed=npass, failed=len(fails), uncovered=len(uncovered), references=nref, abstract_words=words), open(R / "verify_numbers.json", "w"), indent=1)
 sys.exit(1 if fails or uncovered else 0)
+

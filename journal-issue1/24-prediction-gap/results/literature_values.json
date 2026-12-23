@@ -48,6 +48,12 @@
   "expected_standard_coverage_pct": [
    96,
    97
-  ]
+  ],
+  "earlier_loo": {
+   "source": "conformal_loo_summary.json of the author's earlier repository (file dated 9 December 2026, before the plan); not re-run here",
+   "reviews": 365,
+   "standard_macro_pct": 96.8,
+   "conformal_macro_pct": 90.3
+  }
  }
 }

@@ -9,8 +9,10 @@
 | 5 | Owner | Decide the primary definition. The planned one (normal CI, t PI) is kept as planned and labelled; an editor may ask to lead with the matched Review Manager definition. Do not change it without saying it was changed after results. | 15 min |
 | 6 | Independent statistician | Re-run code/02, 04, 05, 06, 12 and check Tables 1 and 4 and results/referee_checks.json (code/15); spot-check five analyses in Review Manager or metafor. | 60 min |
 | 7 | Editor-in-chief | Name the independent handling editor. | 5 min |
-| 8 | Owner | Package code and results for release without work/ (study-level data), __pycache__, *_pre_* and *_v1* files and internal notes. Replace local paths in code/03_validate_metafor.py and code/review/*.R; decide whether to release code/PLAN.txt (it names local folders) as written. | 30 min |
+| 8 | Owner | Package code and results for release without work/ (study-level data), __pycache__, *_pre_* and *_v1* files and internal notes. Check that no local paths remain (they were removed from the code and from code/PLAN.txt on 12 December 2026) and decide whether to release the plan file. | 30 min |
 | 9 | Human | Check the S6 item labels against the published STROBE statement. | 15 min |
 | 10 | Independent reviewer | Read the revised version: the fixes made on 12 December 2026 have had no independent re-review. | 45 min |
 
 Not possible in this time: registering the analysis in advance, or an independent re-reading of all raw review files.
+
+Added 17 December 2026: confirm the Cochrane role title in Competing interests; confirm the permission covers the public copy of the data files in the Pairwise70 repository (or take them down); publish the corrected repository documentation.

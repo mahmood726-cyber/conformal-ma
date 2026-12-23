@@ -1,0 +1,37 @@
+{
+ "binary_in_sample": 1105,
+ "n_with_any_zero_cell": 674,
+ "n_without_zero_cell": 431,
+ "no_zero_cell_any_study": {
+  "n": 431,
+  "reviews": 129,
+  "pct": 97.91183294663573,
+  "lo": 96.45526270157795,
+  "hi": 99.17593676814988,
+  "own_variance_share_median_pct": 71.65499008489968
+ },
+ "some_zero_cell": {
+  "n": 674,
+  "reviews": 134,
+  "pct": 98.81305637982196,
+  "lo": 97.65253045438563,
+  "hi": 99.70156969950837,
+  "own_variance_share_median_pct": 86.84125780450306
+ },
+ "held_out_study_no_zero_cell": {
+  "n": 907,
+  "reviews": 173,
+  "pct": 98.12568908489526,
+  "lo": 96.97968553376678,
+  "hi": 99.25057536741157,
+  "own_variance_share_median_pct": 73.35907033933982
+ },
+ "all_binary": {
+  "n": 1105,
+  "reviews": 178,
+  "pct": 98.46153846153847,
+  "lo": 97.40467850199904,
+  "hi": 99.37392382216873,
+  "own_variance_share_median_pct": 80.68920100342619
+ }
+}

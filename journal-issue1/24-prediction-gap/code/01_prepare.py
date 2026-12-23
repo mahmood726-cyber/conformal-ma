@@ -12,7 +12,7 @@ import numpy as np, pandas as pd, pyreadr
 HERE = Path(__file__).resolve().parent
 PAPER = HERE.parent
 DATA = Path(os.environ.get("PAIRWISE70_DIR", HERE.parent.parents[2] / "Pairwise70" / "data"))
-VAL = PAPER.parent / "21-loader-fault" / "results" / "validation_by_analysis.csv"
+VAL = HERE / "input_effect_measure.csv"   # per-analysis effect measure, made by the loader-correction project
 Z = 1.959963984540054
 RATIO = {"RR", "OR", "PetoOR", "expGIV"}
 DIFF = {"RD", "MD", "SMD", "GIV"}
