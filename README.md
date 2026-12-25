@@ -2,36 +2,33 @@
 
 **Honest out-of-sample evaluation of conformal vs standard prediction intervals in meta-analysis.**
 
-This project originally reported that conformal prediction intervals (PIs) achieve
-~92% coverage versus ~70% for the standard random-effects PI across Cochrane
-reviews. That result turned out to be an artifact of **in-sample (circular)
-coverage evaluation** — the interval was graded on the same studies used to build
-it, which conformal wins by construction.
+**Validated result (P40 out-of-sample re-evaluation).** Out of sample (leave-one-out,
+365 Cochrane review files, 6,595 held-out studies), conformal prediction intervals
+covered 0.9407 of held-out studies against 0.9565 for the standard interval (micro;
+conformal minus standard -0.0158, 95% CI -0.0252 to -0.0072).
 
-Re-evaluated honestly out-of-sample (each held-out study predicted from the
-other *k*−1 at its own precision), the ranking **reverses**:
-
-| Evaluation | standard | HKSJ | conformal |
+| Leave-one-out coverage | standard | HKSJ | conformal |
 |---|---|---|---|
-| In-sample LOO (original, circular) | 0.706 | 0.669 | 0.919 |
-| **Honest LOO, real data — macro** (365 reviews) | **0.968** | 0.965 | **0.903** |
-| **Honest LOO, real data — micro** (6,595 studies) | 0.957 | 0.956 | 0.941 |
+| macro (365 review files) | 0.9684 | 0.9654 | 0.9034 |
+| micro (6,595 held-out studies) | 0.9565 | 0.9557 | 0.9407 |
 
-(micro 95% CIs: standard [0.951, 0.961] vs conformal [0.935, 0.946] — non-overlapping.)
+The result depends on the number of studies: conformal under-covered at *k* 5 to 9
+(macro 0.846 against 0.985 for the standard interval) and over-covered at *k* 20 or
+more (0.966 against 0.950). In the known-truth simulation (normal heterogeneity,
+τ²=0.05, pooled over five selection scenarios and two true means) conformal covered 0.829 at *k* 5 and 0.965 at *k* 25, against 0.984 and
+0.936 for the standard interval. With few studies, check this conformal interval's
+coverage out of sample before using it. The DerSimonian–Laird core is validated
+against R `metafor` 5.0.1 to machine precision (≤ 3×10⁻¹⁶).
 
-Conformal intervals are slightly *narrower* (median width ratio 0.91), not 3× wider,
-and confer no coverage advantage; they under-cover, worst at small *k* and low
-heterogeneity. A known-truth simulation across normal / heavy-tailed / skewed /
-bimodal random-effects laws corroborates this at τ²=0.05 and τ²=0.30 (conformal
-never overtakes standard). The DerSimonian–Laird core is validated against R
-`metafor` 5.0.1 to machine precision (≤ 3×10⁻¹⁶).
+Correction (4 Dec 2026): earlier versions of this README attributed the original in-sample result (92.1% conformal against 70.5% standard, 307 reviews) to circular in-sample grading and said that in simulation conformal "never overtakes" standard; the P40 validation found that the in-sample advantage came mostly from the original interval definitions, and less from in-sample grading, and the simulation above shows conformal above standard at *k* 25.
 
-The honest claim is appropriately narrow: *this finite-sample normalized
-leave-one-out conformal PI does not beat the standard t-interval* in these
-analyses — not that conformal prediction undercovers universally.
-
-This is reported as a **negative result** and a cautionary example of in-sample
-coverage bias. See `paper/manuscript.md` and `VALIDATION.md`.
+Validation: P40 out-of-sample re-evaluation (validation archive
+conformal-ma-reproducible v1.0.0, DOI to be added). The corrected leave-one-out
+evaluation is commit
+[266718b](https://github.com/mahmood726-cyber/conformal-ma/commit/266718b833744132754e83874eb73853abef1db4),
+with its failing test committed first
+([7a201aa](https://github.com/mahmood726-cyber/conformal-ma/commit/7a201aa024bcd6958422c1b6c22cfbb042230d55),
+`tests/test_pipeline_contract.py`). See also `paper/manuscript.md` and `VALIDATION.md`.
 
 ## Layout
 - `src/conformal_core.py` — DL pooling + standard/HKSJ/conformal PIs (one shared predictive scale). metafor-validated.
