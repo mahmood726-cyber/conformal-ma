@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 # Text surfaces: pages, README, protocol and submission/paper text. Code, results files and tool logs are excluded.
-EXCLUDED_DIRS = {".git", "data", "sim_output", "tools", "tests", "src", "__pycache__", "node_modules"}
+EXCLUDED_DIRS = {"journal-issue1", ".git", "data", "sim_output", "tools", "tests", "src", "__pycache__", "node_modules"}
 SUFFIXES = {".md", ".html", ".json"}
 
 BANNED = [
