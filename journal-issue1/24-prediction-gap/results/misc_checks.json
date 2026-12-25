@@ -1,0 +1,13 @@
+{
+ "n_analyses_checked": 428,
+ "n_rows": 3277,
+ "median_rel_diff": 4.158760336937623e-07,
+ "p95_rel_diff": 4.998525894916847e-06,
+ "share_within_1pct": 0.9804699420201404,
+ "share_within_5pct": 0.9804699420201404,
+ "max_rel_diff": 0.31422491204168895,
+ "year_min": 198.0,
+ "year_max": 42017.0,
+ "n_years_below_1900": 41,
+ "n_years_above_2026": 30
+}

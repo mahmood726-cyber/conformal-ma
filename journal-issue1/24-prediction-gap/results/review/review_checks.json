@@ -1,0 +1,71 @@
+{
+ "sig_tau2_zero": {
+  "n": 630,
+  "pi_k1_incl_null": 267,
+  "pi_k2_incl_null": 367
+ },
+ "first_per_review_tau2_pos": {
+  "n": 258,
+  "n_sig": 115,
+  "k1": 92,
+  "k2": 95,
+  "pct_k1": 80.0,
+  "pct_k2": 82.6086956521739,
+  "ci_k1": [
+   72.47548244226512,
+   86.71892284292035
+  ],
+  "ci_k2": [
+   75.50881261595548,
+   88.9908256880734
+  ]
+ },
+ "all_tau2_pos": {
+  "n": 3157,
+  "n_sig": 1435,
+  "k1": 1225,
+  "k2": 1249,
+  "pct_k1": 85.36585365853658,
+  "pct_k2": 87.0383275261324
+ },
+ "distinct_study_sets": {
+  "n": 4238,
+  "n_sig": 1682,
+  "k1": 1222,
+  "pct_k1": 72.65160523186682,
+  "ci_k1": [
+   69.24608253343177,
+   76.14079039828239
+  ]
+ },
+ "old_versions_in_primary": {
+  "analyses": 16,
+  "reviews_with_old_version": 3
+ },
+ "conformal_expected_by_construction": {
+  "overall_expected_pct": 87.31299348434366,
+  "overall_observed_pct": 89.42505133470226,
+  "by_m": {
+   "4": {
+    "n": 394,
+    "expected_pct": 80.0,
+    "observed_pct": 84.77157360406092
+   },
+   "5-9": {
+    "n": 923,
+    "expected_pct": 86.16360556501402,
+    "observed_pct": 86.24052004333694
+   },
+   "10-18": {
+    "n": 440,
+    "expected_pct": 92.51565409388904,
+    "observed_pct": 95.9090909090909
+   },
+   ">=19": {
+    "n": 191,
+    "expected_pct": 95.96762078367715,
+    "observed_pct": 99.47643979057592
+   }
+  }
+ }
+}

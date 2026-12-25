@@ -1,0 +1,392 @@
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:57: RuntimeWarning: divide by zero encountered in divide
+  rel_ = np.abs(st_ / raw - 1)
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:57: RuntimeWarning: divide by zero encountered in divide
+  rel_ = np.abs(st_ / raw - 1)
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:57: RuntimeWarning: divide by zero encountered in divide
+  rel_ = np.abs(st_ / raw - 1)
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:57: RuntimeWarning: divide by zero encountered in divide
+  rel_ = np.abs(st_ / raw - 1)
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:57: RuntimeWarning: divide by zero encountered in divide
+  rel_ = np.abs(st_ / raw - 1)
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:57: RuntimeWarning: divide by zero encountered in divide
+  rel_ = np.abs(st_ / raw - 1)
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:57: RuntimeWarning: divide by zero encountered in divide
+  rel_ = np.abs(st_ / raw - 1)
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:57: RuntimeWarning: divide by zero encountered in divide
+  rel_ = np.abs(st_ / raw - 1)
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:57: RuntimeWarning: divide by zero encountered in divide
+  rel_ = np.abs(st_ / raw - 1)
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:57: RuntimeWarning: divide by zero encountered in divide
+  rel_ = np.abs(st_ / raw - 1)
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:57: RuntimeWarning: divide by zero encountered in divide
+  rel_ = np.abs(st_ / raw - 1)
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:57: RuntimeWarning: divide by zero encountered in divide
+  rel_ = np.abs(st_ / raw - 1)
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:57: RuntimeWarning: divide by zero encountered in divide
+  rel_ = np.abs(st_ / raw - 1)
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:57: RuntimeWarning: divide by zero encountered in divide
+  rel_ = np.abs(st_ / raw - 1)
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:57: RuntimeWarning: divide by zero encountered in divide
+  rel_ = np.abs(st_ / raw - 1)
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:57: RuntimeWarning: divide by zero encountered in divide
+  rel_ = np.abs(st_ / raw - 1)
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:57: RuntimeWarning: divide by zero encountered in divide
+  rel_ = np.abs(st_ / raw - 1)
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:57: RuntimeWarning: divide by zero encountered in divide
+  rel_ = np.abs(st_ / raw - 1)
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:57: RuntimeWarning: divide by zero encountered in divide
+  rel_ = np.abs(st_ / raw - 1)
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:57: RuntimeWarning: divide by zero encountered in divide
+  rel_ = np.abs(st_ / raw - 1)
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:57: RuntimeWarning: divide by zero encountered in divide
+  rel_ = np.abs(st_ / raw - 1)
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:57: RuntimeWarning: divide by zero encountered in divide
+  rel_ = np.abs(st_ / raw - 1)
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:57: RuntimeWarning: divide by zero encountered in divide
+  rel_ = np.abs(st_ / raw - 1)
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:57: RuntimeWarning: divide by zero encountered in divide
+  rel_ = np.abs(st_ / raw - 1)
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:57: RuntimeWarning: divide by zero encountered in divide
+  rel_ = np.abs(st_ / raw - 1)
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:57: RuntimeWarning: divide by zero encountered in divide
+  rel_ = np.abs(st_ / raw - 1)
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:57: RuntimeWarning: divide by zero encountered in divide
+  rel_ = np.abs(st_ / raw - 1)
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:57: RuntimeWarning: divide by zero encountered in divide
+  rel_ = np.abs(st_ / raw - 1)
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:57: RuntimeWarning: divide by zero encountered in divide
+  rel_ = np.abs(st_ / raw - 1)
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:57: RuntimeWarning: divide by zero encountered in divide
+  rel_ = np.abs(st_ / raw - 1)
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:57: RuntimeWarning: divide by zero encountered in divide
+  rel_ = np.abs(st_ / raw - 1)
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:57: RuntimeWarning: divide by zero encountered in divide
+  rel_ = np.abs(st_ / raw - 1)
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:57: RuntimeWarning: divide by zero encountered in divide
+  rel_ = np.abs(st_ / raw - 1)
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:57: RuntimeWarning: divide by zero encountered in divide
+  rel_ = np.abs(st_ / raw - 1)
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:57: RuntimeWarning: divide by zero encountered in divide
+  rel_ = np.abs(st_ / raw - 1)
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:57: RuntimeWarning: divide by zero encountered in divide
+  rel_ = np.abs(st_ / raw - 1)
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:57: RuntimeWarning: divide by zero encountered in divide
+  rel_ = np.abs(st_ / raw - 1)
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:57: RuntimeWarning: divide by zero encountered in divide
+  rel_ = np.abs(st_ / raw - 1)
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:57: RuntimeWarning: divide by zero encountered in divide
+  rel_ = np.abs(st_ / raw - 1)
+C:\Projects\journal-issue1\papers\24-prediction-gap\code\19_scale_pooled_checks.py:41: RuntimeWarning: invalid value encountered in subtract
+  ok = np.isfinite(m_) & np.isfinite(lo) & np.isfinite(hi); se = (hi - lo) / (2 * Z975); y = m_
+{
+ "analyses_read": 8955,
+ "misaligned_skipped": 0,
+ "primary_reviews": 444,
+ "primary_review_files_without_subgroup_number_column": 285,
+ "F4": {
+  "primary_by_measure": {
+   "RR": 2605,
+   "MD": 1205,
+   "SMD": 529,
+   "expGIV": 270,
+   "OR": 204,
+   "GIV": 180,
+   "RD": 54,
+   "PetoOR": 2
+  },
+  "SMD": {
+   "n_rows": 4924,
+   "share_within_1pct": 1.0,
+   "share_within_5pct": 1.0,
+   "median_rel_diff_finite": 2.4420429589611103e-07,
+   "n_infinite": 0
+  },
+  "RD": {
+   "n_rows": 429,
+   "share_within_1pct": 0.358974358974359,
+   "share_within_5pct": 0.358974358974359,
+   "median_rel_diff_finite": 7.771561172376096e-16,
+   "n_infinite": 228
+  },
+  "RD_no_zero_cell": {
+   "n_rows": 154,
+   "share_within_1pct": 1.0,
+   "share_within_5pct": 1.0,
+   "median_rel_diff_finite": 2.7755575615628914e-16,
+   "n_infinite": 0
+  },
+  "giv_primary": 450,
+  "giv_primary_significant": 183,
+  "primary": 5049,
+  "primary_significant": 2065
+ },
+ "F6": {
+  "no_overall_estimate": 424,
+  "no_pooled_weight": 57,
+  "no_weight_within_no_overall": 57,
+  "no_overall_multiple_of_100": 367,
+  "no_overall_with_gt1_label": 389,
+  "no_overall_with_le1_label": 0,
+  "no_weight_with_gt1_label": 22,
+  "primary_with_gt1_label": 1534,
+  "primary_with_gt1_label_and_overall": 1145,
+  "primary_n_subgroups_flag_gt1": 0,
+  "shares_by_subset": {
+   "all_primary": {
+    "analyses": 5049,
+    "planned": {
+     "n_sig": 2065,
+     "n_incl": 1492,
+     "pct": 72.25181598062954,
+     "lo": 68.41392624749366,
+     "hi": 76.03800513785002
+    },
+    "normal": {
+     "n_sig": 2065,
+     "n_incl": 1063,
+     "pct": 51.4769975786925,
+     "lo": 46.756890884429176,
+     "hi": 56.13760345918304
+    },
+    "revman": {
+     "n_sig": 1662,
+     "n_incl": 822,
+     "pct": 49.458483754512635,
+     "lo": 43.97662510361978,
+     "hi": 54.70827554713662
+    }
+   },
+   "label_count_le1": {
+    "analyses": 3515,
+    "planned": {
+     "n_sig": 1383,
+     "n_incl": 986,
+     "pct": 71.294287780188,
+     "lo": 67.0181125142254,
+     "hi": 75.72738759877295
+    },
+    "normal": {
+     "n_sig": 1383,
+     "n_incl": 651,
+     "pct": 47.071583514099785,
+     "lo": 42.51032437940502,
+     "hi": 51.46894507027032
+    },
+    "revman": {
+     "n_sig": 1083,
+     "n_incl": 479,
+     "pct": 44.228993536472764,
+     "lo": 39.85180164171575,
+     "hi": 48.9606249778941
+    }
+   },
+   "label_count_gt1": {
+    "analyses": 1534,
+    "planned": {
+     "n_sig": 682,
+     "n_incl": 506,
+     "pct": 74.19354838709677,
+     "lo": 67.23147018251274,
+     "hi": 80.21705417123255
+    },
+    "normal": {
+     "n_sig": 682,
+     "n_incl": 412,
+     "pct": 60.410557184750736,
+     "lo": 51.30488860841235,
+     "hi": 67.89284934987006
+    },
+    "revman": {
+     "n_sig": 579,
+     "n_incl": 343,
+     "pct": 59.24006908462867,
+     "lo": 49.62187139006546,
+     "hi": 68.31222943722943
+    }
+   },
+   "no_pooled_weight": {
+    "analyses": 57,
+    "planned": {
+     "n_sig": 22,
+     "n_incl": 17,
+     "pct": 77.27272727272727,
+     "lo": 53.56547619047619,
+     "hi": 100.0
+    },
+    "normal": {
+     "n_sig": 22,
+     "n_incl": 15,
+     "pct": 68.18181818181819,
+     "lo": 33.33333333333333,
+     "hi": 100.0
+    },
+    "revman": {
+     "n_sig": 15,
+     "n_incl": 8,
+     "pct": 53.333333333333336,
+     "lo": 17.391304347826086,
+     "hi": 100.0
+    }
+   },
+   "no_overall_estimate": {
+    "analyses": 424,
+    "planned": {
+     "n_sig": 183,
+     "n_incl": 133,
+     "pct": 72.6775956284153,
+     "lo": 58.281920291526355,
+     "hi": 84.77253742851634
+    },
+    "normal": {
+     "n_sig": 183,
+     "n_incl": 106,
+     "pct": 57.923497267759565,
+     "lo": 41.210299194476406,
+     "hi": 73.105758976182
+    },
+    "revman": {
+     "n_sig": 156,
+     "n_incl": 88,
+     "pct": 56.41025641025641,
+     "lo": 36.84129803035195,
+     "hi": 74.6047619047619
+    }
+   }
+  }
+ },
+ "F5": {
+  "status_changed_sig": 0,
+  "status_changed_incl": 0,
+  "analyses": 8955,
+  "zero_zero_analyses_by_measure": {
+   "RD": 48,
+   "PetoOR": 4
+  },
+  "binary_with_zero_zero_study": 52,
+  "dropped_below_3_studies": 28,
+  "baseline": {
+   "n_sig": 2458,
+   "n_incl": 1492,
+   "pct": 60.699755899104964,
+   "lo": 56.216925717504665,
+   "hi": 65.34293948773706
+  },
+  "zero_event_excluded": {
+   "n_sig": 2458,
+   "n_incl": 1492,
+   "pct": 60.699755899104964,
+   "lo": 56.216925717504665,
+   "hi": 65.34293948773706
+  }
+ }
+}

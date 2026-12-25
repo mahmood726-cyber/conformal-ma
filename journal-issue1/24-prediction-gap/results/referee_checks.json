@@ -1,0 +1,45 @@
+{
+ "common_set": {
+  "n": 1168,
+  "reviews": 204,
+  "pi_normal": {
+   "n_incl": 621,
+   "pct": 53.167808219178085
+  },
+  "pi_t_k1": {
+   "n_incl": 708,
+   "pct": 60.61643835616438
+  },
+  "pi_t_k2": {
+   "n_incl": 724,
+   "pct": 61.986301369863014
+  }
+ },
+ "variance_share_pct": {
+  "all": {
+   "n": 1948,
+   "own_median": 63.93707092085261,
+   "tau2_median": 18.53544059367796
+  },
+  "binary": {
+   "n": 1105,
+   "own_median": 80.68920100342619,
+   "tau2_median": 5.254742058288248
+  },
+  "continuous": {
+   "n": 646,
+   "own_median": 31.467019893355815,
+   "tau2_median": 56.47905963193154
+  },
+  "giv": {
+   "n": 197,
+   "own_median": 55.117080234844565,
+   "tau2_median": 20.563190249820494
+  }
+ },
+ "md_se_check": {
+  "n_rows": 9935,
+  "share_within_1pct": 1.0,
+  "max_rel_diff": 3.101202591615504e-05
+ }
+}

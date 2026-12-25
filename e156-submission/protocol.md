@@ -1,3 +1,5 @@
+> **Correction notice (17 December 2026).** The coverage claims in this early protocol are not supported. Conformal intervals did not cover better than standard intervals when evaluated out of sample; the apparent advantage came from grading each interval on data used to build it. See `README.md`. The text below is kept as history.
+
 Mahmood Ahmad
 Tahir Heart Institute
 author@example.com

@@ -1,0 +1,48 @@
+Warning messages:
+1: Fisher scoring algorithm may have gotten stuck at a local maximum.
+Setting tau^2 = 0. Check the profile likelihood plot with profile(). 
+2: Fisher scoring algorithm may have gotten stuck at a local maximum.
+Setting tau^2 = 0. Check the profile likelihood plot with profile(). 
+{
+ "n": 443,
+ "tolerance": "abs diff <= 1e-6 * max(1,|value|) on mu/tau2/limits; I2 in percentage points 1e-4",
+ "max_diff": {
+  "d_mu": 4.833508593371505e-12,
+  "d_se": 7.681931479819326e-12,
+  "d_tau2": 1.8189894035458565e-11,
+  "d_tau2_lb": 2.0636162917364587e-11,
+  "d_tau2_ub": 2.0372681319713593e-10,
+  "d_knha_lo": 1.7817719522028597e-11,
+  "d_knha_hi": 1.5487167104311084e-11,
+  "d_pi_knha_lo": 9.169545678311408e-11,
+  "d_pi_knha_hi": 8.202872756046808e-11,
+  "d_pi1_lo": 1.039858754658951e-10,
+  "d_pi1_hi": 9.43188582791521e-11,
+  "d_pi2_lo": 1.206519328889044e-10,
+  "d_pi2_hi": 1.1832135271561128e-10,
+  "d_I2": 2.8340910134451e-08,
+  "d_dl_tau2": 3.092281986027956e-11
+ },
+ "n_exceeding_1e6": {
+  "d_mu": 0,
+  "d_se": 0,
+  "d_tau2": 0,
+  "d_tau2_lb": 0,
+  "d_tau2_ub": 0,
+  "d_knha_lo": 0,
+  "d_knha_hi": 0,
+  "d_pi_knha_lo": 0,
+  "d_pi_knha_hi": 0,
+  "d_pi1_lo": 0,
+  "d_pi1_hi": 0,
+  "d_pi2_lo": 0,
+  "d_pi2_hi": 0,
+  "d_I2": 0,
+  "d_dl_tau2": 0
+ },
+ "verdict_ci_agree": 443,
+ "verdict_pi1_agree": 443,
+ "n_tau2_zero": 152,
+ "k_min": 3,
+ "k_max": 269
+}

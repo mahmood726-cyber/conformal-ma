@@ -61,3 +61,13 @@ honestly, with the truth-gate that caught a missing-baseline bug, in `LEADERBOAR
 
 _Status: Phase 1 methods-correction complete (honest negative); Phase 2 leaderboard
 complete (no method beats the established frontier; honest, well-characterised)._
+
+<!-- journal-issue1:start -->
+## Journal paper(s) from this project
+
+This project has journal paper work in [journal-issue1/](journal-issue1/README.md). Read it before starting new analysis or writing. Nothing is peer reviewed or accepted. Status on 16 December 2026:
+
+- `24-prediction-gap`: REVISED 12 Dec; AI review: minor revision, integrity accept; fresh independent AI review 22 Dec: minor revision (fixes applied, not re-reviewed; AI review is not peer review)
+
+Portfolio target: 40 papers at PMC flagship quality.
+<!-- journal-issue1:end -->

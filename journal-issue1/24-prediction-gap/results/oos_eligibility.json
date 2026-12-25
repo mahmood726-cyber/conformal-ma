@@ -1,0 +1,8 @@
+{
+ "primary_analyses": 5049,
+ "k_ge5": 2922,
+ "years_missing": 377,
+ "tie_last_year": 585,
+ "eligible_before_year_filter": 1960,
+ "bad_year_analyses": 12
+}
